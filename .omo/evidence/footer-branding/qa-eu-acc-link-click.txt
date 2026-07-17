@@ -1,0 +1,3 @@
+Invocation: agent-browser open http://127.0.0.1:4173/board && agent-browser click 'a.eu-acc-badge' --new-tab && agent-browser get url
+
+Result: https://www.eu-acc.ro/

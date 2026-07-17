@@ -1,0 +1,7 @@
+Invocation: curl -i --max-time 15 https://www.eu-acc.ro/eu-acc-logo-white.svg
+
+HTTP/2 200
+content-type: image/svg+xml
+content-disposition: inline; filename="eu-acc-logo-white.svg"
+content-length: 23132
+url: https://www.eu-acc.ro/eu-acc-logo-white.svg

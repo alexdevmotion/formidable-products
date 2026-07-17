@@ -55,7 +55,7 @@
 
 * { box-sizing: border-box; }
 
-html { background: var(--background); scroll-behavior: smooth; }
+html { overflow-x: clip; background: var(--background); scroll-behavior: smooth; }
 
 body {
   min-width: 20rem;

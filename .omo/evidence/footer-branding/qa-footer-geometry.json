@@ -1,0 +1,20 @@
+{
+  "surface": "http://127.0.0.1:4173/board",
+  "viewports": {
+    "375x900": {
+      "badges": [
+        {"text": "Build with Codex", "href": "https://openai.com/codex/", "x": 52.828125, "y": 1127.84375, "width": 163.375, "height": 40},
+        {"text": "", "href": "https://www.eu-acc.ro/", "x": 224.203125, "y": 1127.84375, "width": 97.96875, "height": 40, "img": "https://www.eu-acc.ro/eu-acc-logo-white.svg", "imgNatural": [1938, 350]}
+      ],
+      "footerAttributions": {"display": "flex", "flexWrap": "nowrap"}
+    },
+    "1280x900": {
+      "badges": [
+        {"text": "Build with Codex", "href": "https://openai.com/codex/", "x": 505.328125, "y": 950.625, "width": 163.375, "height": 40},
+        {"text": "", "href": "https://www.eu-acc.ro/", "x": 676.703125, "y": 950.625, "width": 97.96875, "height": 40, "img": "https://www.eu-acc.ro/eu-acc-logo-white.svg", "imgNatural": [1938, 350]}
+      ],
+      "footerAttributions": {"display": "flex", "flexWrap": "nowrap"}
+    }
+  },
+  "invocation": "agent-browser set viewport <w> 900 && agent-browser open http://127.0.0.1:4173/board && agent-browser wait --load networkidle && agent-browser eval JSON.stringify(...)"
+}

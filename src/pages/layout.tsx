@@ -13,9 +13,17 @@ const CODEX_SVG = `<svg fill="currentColor" fill-rule="evenodd" height="1em" sty
 
 export function CodexBadge() {
   return (
-    <a class="codex-badge" href="https://openai.com/codex/" rel="noopener noreferrer" target="_blank">
+    <a class="footer-badge" href="https://openai.com/codex/" rel="noopener noreferrer" target="_blank">
       <span class="codex-icon" dangerouslySetInnerHTML={{ __html: CODEX_SVG }}></span>
-      Built with Codex
+      Build with Codex
+    </a>
+  );
+}
+
+export function EuAccBadge() {
+  return (
+    <a class="footer-badge eu-acc-badge" href="https://www.eu-acc.ro/" rel="noopener noreferrer" target="_blank">
+      <img alt="eu/acc Romania" class="eu-acc-logo" height="18" src="https://www.eu-acc.ro/eu-acc-logo-white.svg" width="100" />
     </a>
   );
 }
@@ -215,8 +223,10 @@ export function Layout(props: { title?: string; member: Member | null; publishab
             <span>Formidable</span><span>Products</span>
           </a>
           <NavLinks member={member} />
-          <button aria-controls="mobile-navigation" class="menu-trigger" data-dialog-open="mobile-navigation" type="button">
-            Menu
+          <button aria-controls="mobile-navigation" aria-label="Open menu" class="menu-trigger" data-dialog-open="mobile-navigation" type="button">
+            <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
           </button>
         </header>
         <dialog aria-labelledby="mobile-navigation-title" class="sheet sheet-nav" id="mobile-navigation">
@@ -232,17 +242,17 @@ export function Layout(props: { title?: string; member: Member | null; publishab
         </dialog>
         <main class="main" id="main-content">{children}</main>
         <footer class="footer">
-          <span class="footer-tagline">
-            build with codex
-            <span class="footer-location">
-              <svg aria-hidden="true" class="location-pin" viewBox="0 0 24 24">
-                <path d="M12 21s7-5.47 7-12a7 7 0 1 0-14 0c0 6.53 7 12 7 12Z" />
-                <circle cx="12" cy="9" r="2.5" />
-              </svg>
-              Bucharest, Romania
-            </span>
+          <span class="footer-location">
+            <svg aria-hidden="true" class="location-pin" viewBox="0 0 24 24">
+              <path d="M12 21s7-5.47 7-12a7 7 0 1 0-14 0c0 6.53 7 12 7 12Z" />
+              <circle cx="12" cy="9" r="2.5" />
+            </svg>
+            Bucharest, Romania
           </span>
-          <CodexBadge />
+          <span class="footer-attributions">
+            <CodexBadge />
+            <EuAccBadge />
+          </span>
         </footer>
         <div aria-live="polite" class="toast-region" data-toast-region role="status"></div>
         <script dangerouslySetInnerHTML={{ __html: UI_SCRIPT }}></script>

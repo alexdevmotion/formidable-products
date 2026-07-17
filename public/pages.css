@@ -49,7 +49,7 @@
 .card-foot { align-self: end; padding-top: var(--space-3); border-top: 1px solid var(--border-emphasis); }
 .empty { display: grid; min-height: 14rem; place-items: center; border: 1px dashed var(--border); border-radius: var(--radius); padding: var(--space-6); color: var(--muted-foreground); text-align: center; }
 
-.detail { display: grid; max-width: 52rem; gap: var(--space-6); }
+.detail { display: grid; max-width: 52rem; margin-inline: auto; gap: var(--space-6); }
 .detail-head { display: flex; align-items: start; justify-content: space-between; gap: var(--space-6); }
 .detail-head > div:first-child { display: grid; gap: var(--space-3); }
 .detail-actions { flex: none; }
@@ -78,8 +78,10 @@
 .detail > *, .form-page, .member-list, .empty { animation: rise 320ms cubic-bezier(0.16, 1, 0.3, 1) backwards; }
 .detail > *:nth-child(2) { animation-delay: 50ms; }
 .detail > *:nth-child(n + 3) { animation-delay: 100ms; }
-.landing { position: relative; padding-block: var(--space-10); }
-.landing::after { position: absolute; z-index: -1; top: 8%; right: -8rem; width: clamp(13rem, 38vw, 26rem); aspect-ratio: 1; border: 1px solid var(--border-subtle); border-radius: 38% 62% 58% 42%; box-shadow: inset 0 0 0 2rem var(--surface-translucent), 0 0 6rem var(--primary-subtle); content: ''; transform: rotate(-16deg); }
+.landing { padding-block: var(--space-10); }
+/* Fixed, not absolute: fixed boxes never extend the page's scrollable area,
+   so the decorative blob can bleed off-screen without breaking scroll. */
+.landing::after { position: fixed; z-index: -1; top: 12%; right: -6rem; width: clamp(13rem, 38vw, 26rem); aspect-ratio: 1; border: 1px solid var(--border-subtle); border-radius: 38% 62% 58% 42%; box-shadow: inset 0 0 0 2rem var(--surface-translucent), 0 0 6rem var(--primary-subtle); content: ''; transform: rotate(-16deg); }
 .landing-runway { width: min(100%, 32rem); padding: var(--space-4); border: 1px solid var(--border-subtle); border-radius: var(--radius); background: var(--surface-translucent); }
 .landing-runway .runway-track { height: 0.65rem; }
 .landing-cta { display: flex; flex-wrap: wrap; gap: var(--space-3); }
