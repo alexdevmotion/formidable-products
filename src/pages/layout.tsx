@@ -291,6 +291,7 @@ export function Runway(props: { pct: number; fromPct?: number }) {
     <div class={isProgressing ? 'runway runway-progress' : 'runway'} role="img" aria-label={isProgressing ? `Progressing from ${fromPct}% to ${pct}% complete` : `${pct}% complete`}>
       <div class="runway-track" style={progressStyle}>
         <div class="runway-fill" style={`width:${pct}%`}></div>
+        {isProgressing ? <div aria-hidden="true" class="runway-final-leg"></div> : null}
         <div class="runway-marker" style={`left:${pct}%`}></div>
       </div>
       <span class="runway-pct">
