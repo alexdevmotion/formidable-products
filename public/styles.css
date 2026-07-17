@@ -90,6 +90,7 @@ h1, h2, h3, p { margin: 0; }
 h1, h2, h3 { font-family: var(--display); text-wrap: balance; }
 h1 { font-size: clamp(2.25rem, 5vw, 4.25rem); font-weight: 700; letter-spacing: -0.045em; line-height: 1.04; }
 h1 em { font-family: var(--serif); font-size: 1.08em; font-style: italic; font-weight: 400; letter-spacing: 0; color: var(--primary-text); }
+h1 em.hero-progress { color: var(--success); }
 h2 { font-size: 1.4rem; font-weight: 700; letter-spacing: -0.035em; line-height: 1.15; }
 h3 { font-size: 1.05rem; font-weight: 700; letter-spacing: -0.02em; }
 
