@@ -1,41 +1,32 @@
 # Formidable Products
 
-Private project board for the Formidable Founders group. Post projects that are 80–95% done, show which roles are still open and what is on offer (pay, revenue share, or equity), and find people in the group who can help launch them.
+A project board for the Formidable Founders group. Share products that are close to launch, the collaborators still needed, and what is on offer (pay, revenue share, or equity).
 
-**Live:** https://formidableproducts.vercel.app
+**Live app:** [formidableproducts.vercel.app](https://formidableproducts.vercel.app)
 
-## Stack (deliberately lean)
+## Contributing
 
-- **Hono** with server-rendered JSX. No SPA, React, or ORM.
-- **Vercel** with one bundled function (`api/index.js`, built by esbuild from `src/server.tsx`) and static `public/`.
-- **Neon Postgres** project `sparkling-recipe-46789545`, with raw SQL via `@neondatabase/serverless` (schema in `schema.sql`).
-- **Clerk** app `Formidable Products` (`app_3Gd2ZzIRJH2sJMNzmF01r4DzRtL`) with hosted sign-in and `@hono/clerk-auth`. Sessions are verified server-side.
-
-Access is gated: anyone can sign in via Clerk, but content is only visible after an admin approves them at `/admin` (seed admin: upb.alexander@gmail.com).
+Builders are welcome to contribute. Please read [CONTRIBUTING.md](CONTRIBUTING.md), then fork the repository and open a pull request. Direct pushes and merges to `main` are protected: every change needs a review and approval from the repository owner.
 
 ## Local development
 
 ```sh
 npm install
-npm run dev        # vercel dev; env comes from .env.local (Clerk keys, DATABASE_URL)
+npm run dev
 ```
 
-`clerk env pull` refreshes Clerk keys. Without Clerk keys set, the app falls back to `DEV_USER` (email|name), which is honored only on localhost.
+The app uses Vercel, Clerk, and Neon Postgres. Create `.env.local` with the required Clerk and database values; do not commit it. Without Clerk keys, `DEV_USER` (`email|name`) works only on localhost.
 
-## Deploy
+## Checks and deployment
 
 ```sh
-npm run check && npm run build
-npx vercel@latest deploy --prod --yes
+npm run check
+npm test
+npm run build
 ```
 
-Vercel runs `npm run build` itself on deploy; the build must produce `api/index.js` (gitignored). Production env vars (`DATABASE_URL`, `CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY`) are already set on the Vercel project (`vercel env ls production`).
-
-Gotchas learned the hard way (don't regress these):
-- Vercel's builders don't transpile `.tsx`, so esbuild pre-bundles everything into `api/index.js`.
-- The bundle must be **ESM** (repo has `"type": "module"`) with a `createRequire` banner.
-- The Vercel **Node** runtime needs `handle` from `@hono/node-server/vercel` (**v1**; v2 dropped that export), not `hono/vercel`.
+Vercel deploys the production app. The build bundles `src/server.tsx` into the ignored `api/index.js` artifact.
 
 ## Project tracker
 
-Planning lives in `tracker/map.md` (wayfinder map) with tickets in `tracker/tickets/`.
+Planning lives in [tracker/map.md](tracker/map.md), with individual tickets under `tracker/tickets/`.
