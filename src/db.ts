@@ -1,7 +1,28 @@
-import { SCHEMA } from './schema';
+import { neon } from '@neondatabase/serverless';
+
+let client: ReturnType<typeof neon> | null = null;
+
+export function sql(): ReturnType<typeof neon> {
+  if (!client) {
+    const url = process.env.DATABASE_URL;
+    if (!url) throw new Error('DATABASE_URL is not set');
+    client = neon(url);
+  }
+  return client;
+}
+
+export async function query<T>(text: string, params: unknown[] = []): Promise<T[]> {
+  return (await sql().query(text, params)) as T[];
+}
+
+export async function queryOne<T>(text: string, params: unknown[] = []): Promise<T | null> {
+  const rows = await query<T>(text, params);
+  return rows[0] ?? null;
+}
 
 export type Member = {
   email: string;
+  clerk_id: string | null;
   name: string;
   headline: string;
   skills: string;
@@ -39,22 +60,6 @@ export type Interest = {
   contact_url?: string;
 };
 
-let schemaReady: Promise<unknown> | null = null;
-
-export function ensureSchema(db: D1Database): Promise<unknown> {
-  if (!schemaReady) {
-    const statements = SCHEMA.split(';')
-      .map((s) => s.trim())
-      .filter(Boolean)
-      .map((s) => db.prepare(s));
-    schemaReady = db.batch(statements).catch((e) => {
-      schemaReady = null;
-      throw e;
-    });
-  }
-  return schemaReady;
-}
-
 export const COMPENSATION_OPTIONS = ['fixed', 'hourly', 'rev-share', 'equity', 'negotiable'] as const;
 export const STATUS_OPTIONS = ['open', 'matched', 'launched'] as const;
 
@@ -67,50 +72,50 @@ export function csv(value: string): string[] {
 
 export type BoardFilters = { q?: string; role?: string; comp?: string; status?: string };
 
-export async function listProjects(db: D1Database, f: BoardFilters): Promise<Project[]> {
+export async function listProjects(f: BoardFilters): Promise<Project[]> {
   const where: string[] = [];
   const params: string[] = [];
+  const next = () => `$${params.length}`;
   if (f.status) {
-    where.push('p.status = ?');
     params.push(f.status);
+    where.push(`p.status = ${next()}`);
   }
   if (f.role) {
-    where.push('p.missing_roles LIKE ?');
     params.push(`%${f.role}%`);
+    where.push(`p.missing_roles LIKE ${next()}`);
   }
   if (f.comp) {
-    where.push('p.compensation LIKE ?');
     params.push(`%${f.comp}%`);
+    where.push(`p.compensation LIKE ${next()}`);
   }
   if (f.q) {
-    where.push('(p.title LIKE ? OR p.pitch LIKE ? OR p.stack LIKE ?)');
-    params.push(`%${f.q}%`, `%${f.q}%`, `%${f.q}%`);
+    params.push(`%${f.q}%`);
+    const p = next();
+    where.push(`(p.title ILIKE ${p} OR p.pitch ILIKE ${p} OR p.stack ILIKE ${p})`);
   }
-  const sql = `
-    SELECT p.*, m.name AS owner_name,
-      (SELECT COUNT(*) FROM interests i WHERE i.project_id = p.id) AS interest_count
-    FROM projects p JOIN members m ON m.email = p.owner_email
-    ${where.length ? 'WHERE ' + where.join(' AND ') : ''}
-    ORDER BY CASE p.status WHEN 'open' THEN 0 WHEN 'matched' THEN 1 ELSE 2 END, p.created_at DESC`;
-  const { results } = await db.prepare(sql).bind(...params).all<Project>();
-  return results;
+  return query<Project>(
+    `SELECT p.*, m.name AS owner_name,
+       (SELECT COUNT(*)::int FROM interests i WHERE i.project_id = p.id) AS interest_count
+     FROM projects p JOIN members m ON m.email = p.owner_email
+     ${where.length ? 'WHERE ' + where.join(' AND ') : ''}
+     ORDER BY CASE p.status WHEN 'open' THEN 0 WHEN 'matched' THEN 1 ELSE 2 END, p.created_at DESC`,
+    params
+  );
 }
 
-export async function getProject(db: D1Database, id: number): Promise<Project | null> {
-  return db
-    .prepare('SELECT p.*, m.name AS owner_name FROM projects p JOIN members m ON m.email = p.owner_email WHERE p.id = ?')
-    .bind(id)
-    .first<Project>();
+export async function getProject(id: number): Promise<Project | null> {
+  if (!Number.isInteger(id)) return null;
+  return queryOne<Project>(
+    'SELECT p.*, m.name AS owner_name FROM projects p JOIN members m ON m.email = p.owner_email WHERE p.id = $1',
+    [id]
+  );
 }
 
-export async function listInterests(db: D1Database, projectId: number): Promise<Interest[]> {
-  const { results } = await db
-    .prepare(
-      `SELECT i.*, m.name AS member_name, m.contact_url
-       FROM interests i JOIN members m ON m.email = i.member_email
-       WHERE i.project_id = ? ORDER BY i.created_at DESC`
-    )
-    .bind(projectId)
-    .all<Interest>();
-  return results;
+export async function listInterests(projectId: number): Promise<Interest[]> {
+  return query<Interest>(
+    `SELECT i.*, m.name AS member_name, m.contact_url
+     FROM interests i JOIN members m ON m.email = i.member_email
+     WHERE i.project_id = $1 ORDER BY i.created_at DESC`,
+    [projectId]
+  );
 }

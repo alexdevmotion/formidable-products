@@ -106,8 +106,8 @@ export function Welcome() {
         A private board where members of the group post nearly-finished products and team up to launch them —
         for pay, rev-share, or equity.
       </p>
-      <a class="btn btn-primary btn-big" href="/signin-with-chatgpt">
-        Sign in with ChatGPT
+      <a class="btn btn-primary btn-big" href="/sign-in">
+        Sign in to the board
       </a>
     </section>
   );

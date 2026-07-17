@@ -28,14 +28,14 @@ export function Layout(props: { title?: string; member: Member | null; children:
               <a href="/members">Members</a>
               <a href="/me">My profile</a>
               {member.is_admin ? <a href="/admin">Admin</a> : null}
-              <a class="nav-quiet" href="/signout-with-chatgpt">
+              <a class="nav-quiet" href="/sign-out">
                 Sign out
               </a>
             </nav>
           ) : (
             <nav class="nav">
-              <a class="btn btn-primary" href="/signin-with-chatgpt">
-                Sign in with ChatGPT
+              <a class="btn btn-primary" href="/sign-in">
+                Sign in
               </a>
             </nav>
           )}

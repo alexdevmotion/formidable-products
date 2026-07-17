@@ -2,22 +2,39 @@
 
 Private project board for the Formidable Founders group: post projects that are 80–95% done, show which seats are still open (and what's on offer — pay, rev-share, equity), and find the people inside the group to finish and launch together.
 
-Built for **ChatGPT Sites**: Hono + server-rendered JSX, D1 (SQLite) via the `DB` binding, auth via Sign in with ChatGPT. No SPA, no ORM, no auth SDK — the app bootstraps its own schema on first request, so deployment has zero extra steps.
+**Live:** https://formidable-products-teamstockestates-projects.vercel.app
+
+## Stack (deliberately lean)
+
+- **Hono** with server-rendered JSX — no SPA, no React, no ORM
+- **Vercel** — one bundled function (`api/index.js`, built by esbuild from `src/server.tsx`) + static `public/`
+- **Neon Postgres** — project `sparkling-recipe-46789545`, raw SQL via `@neondatabase/serverless` (schema in `schema.sql`)
+- **Clerk** — app `Formidable Products` (`app_3Gd2ZzIRJH2sJMNzmF01r4DzRtL`), hosted sign-in portal + `@hono/clerk-auth`; sessions verified server-side
+
+Access is gated: anyone can sign in via Clerk, but content is only visible after an admin approves them at `/admin` (seed admin: upb.alexander@gmail.com).
 
 ## Local development
 
 ```sh
 npm install
-npm run dev        # wrangler dev with a local D1 at http://localhost:8787
+npm run dev        # vercel dev; env comes from .env.local (Clerk keys, DATABASE_URL)
 ```
 
-Locally there is no ChatGPT sign-in, so `wrangler.jsonc` sets `DEV_USER` (email|name), which the app honors **only on localhost**. Change it to test other roles (e.g. an unapproved member).
+`clerk env pull` refreshes Clerk keys. Without Clerk keys set, the app falls back to `DEV_USER` (email|name) — honored only on localhost.
 
-## Deployment (ChatGPT Sites)
+## Deploy
 
-Bindings are declared in `.openai/hosting.json` (`d1: "DB"`). Deploy via Codex: ask it to confirm the project produces Sites-compatible artifacts, then "Deploy this project with Sites". Set sharing to **people you invite**.
+```sh
+npm run check && npm run build
+npx vercel@latest deploy --prod --yes
+```
 
-Auth in production: Sites forwards `oai-authenticated-user-email` / `oai-authenticated-user-full-name` headers after `/signin-with-chatgpt`; all authorization is server-side (`src/auth.ts`). New sign-ins land in a pending state until approved at `/admin` (seed admin: upb.alexander@gmail.com).
+Vercel runs `npm run build` itself on deploy; the build must produce `api/index.js` (gitignored). Production env vars (`DATABASE_URL`, `CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY`) are already set on the Vercel project (`vercel env ls production`).
+
+Gotchas learned the hard way (don't regress these):
+- Vercel's builders don't transpile `.tsx` — that's why esbuild pre-bundles everything into `api/index.js`.
+- The bundle must be **ESM** (repo has `"type": "module"`) with a `createRequire` banner.
+- The Vercel **Node** runtime needs `handle` from `@hono/node-server/vercel` (**v1** — v2 dropped that export), not `hono/vercel`.
 
 ## Project tracker
 
