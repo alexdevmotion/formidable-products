@@ -97,15 +97,14 @@ export function Landing(props: { projectCount: number }) {
   return (
     <section class="hero landing">
       <h1>
-        Your project is <em>85% done</em>.<br />
-        Find who you need to launch{'\u00a0'}it.
+        find who you need to reach <em>100%</em>
       </h1>
       <p class="lede">
         Share a product that is close to launch. Find people in the group who can help get it launched. Paid work,
         revenue share, or equity.
       </p>
       <div class="landing-runway">
-        <Runway pct={85} />
+        <Runway fromPct={85} pct={100} />
       </div>
       <div class="landing-cta">
         <a class="btn btn-primary btn-big" href="/sign-in">
