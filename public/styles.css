@@ -619,6 +619,13 @@ input[type='checkbox'] {
   gap: 1rem;
 }
 
+.auth-hero {
+  min-height: 70vh;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+}
+
 .landing-runway {
   width: min(30rem, 100%);
 }

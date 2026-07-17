@@ -10,14 +10,45 @@ function OnClerkReady(props: { run: string }) {
   );
 }
 
+// Clerk appearance mapped to the site's palette (styles.css :root values).
+const APPEARANCE = `
+  var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  var appearance = {
+    variables: dark ? {
+      colorBackground: '#171e26',
+      colorText: '#e8edf2',
+      colorTextSecondary: '#93a0ad',
+      colorInputBackground: '#10151b',
+      colorInputText: '#e8edf2',
+      colorNeutral: '#e8edf2',
+      colorPrimary: '#5c74ff',
+      colorTextOnPrimaryBackground: '#ffffff',
+      colorShimmer: 'rgba(255,255,255,0.08)',
+      borderRadius: '14px'
+    } : {
+      colorBackground: '#ffffff',
+      colorText: '#141b22',
+      colorTextSecondary: '#5b6773',
+      colorPrimary: '#2745f5',
+      colorTextOnPrimaryBackground: '#ffffff',
+      borderRadius: '14px'
+    }
+  };
+`;
+
 export function SignInPage() {
   return (
-    <section class="hero auth-hero">
+    <section class="auth-hero">
       <div id="clerk-sign-in"></div>
       <OnClerkReady
         run={`
-          if (Clerk.user) { location.href = '/'; return; }
-          Clerk.mountSignIn(document.getElementById('clerk-sign-in'), { forceRedirectUrl: '/', signUpForceRedirectUrl: '/' });
+          if (Clerk.user) { location.href = '/board'; return; }
+          ${APPEARANCE}
+          Clerk.mountSignIn(document.getElementById('clerk-sign-in'), {
+            appearance: appearance,
+            forceRedirectUrl: '/board',
+            signUpForceRedirectUrl: '/board',
+          });
         `}
       />
     </section>
