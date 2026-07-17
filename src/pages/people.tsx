@@ -96,25 +96,31 @@ export function AdminPage(props: { pending: Member[]; approved: Member[] }) {
 export function Landing(props: { projectCount: number }) {
   return (
     <section class="hero landing">
-      <h1>
-        Your project is <em>85% done</em>.<br />
-        Find who you need to reach <em class="hero-progress">100%</em>.
-      </h1>
-      <p class="lede">
-        Share a product that is close to launch. Find people in the group who can help get it launched. Paid work,
-        revenue share, or equity.
-      </p>
-      <div class="landing-runway">
-        <Runway fromPct={85} pct={100} />
+      <div class="landing-copy">
+        <h1>
+          Your project is <em>85% done</em>.<br />
+          Find who you need to reach <em class="hero-progress">100%</em>.
+        </h1>
+        <p class="lede">
+          Share a product that is close to launch. Find people in the group who can help get it launched. Paid work,
+          revenue share, or equity.
+        </p>
+        <div class="landing-runway">
+          <Runway fromPct={85} pct={100} />
+        </div>
+        <div class="landing-cta">
+          <a class="btn btn-primary btn-big" href="/sign-in">
+            Post your project
+          </a>
+          <a class="btn btn-big" href="/board">
+            {props.projectCount > 0 ? `Browse ${props.projectCount} project${props.projectCount === 1 ? '' : 's'}` : 'Browse the board'}
+          </a>
+        </div>
       </div>
-      <div class="landing-cta">
-        <a class="btn btn-primary btn-big" href="/sign-in">
-          Post your project
-        </a>
-        <a class="btn btn-big" href="/board">
-          {props.projectCount > 0 ? `Browse ${props.projectCount} project${props.projectCount === 1 ? '' : 's'}` : 'Browse the board'}
-        </a>
-      </div>
+      <figure class="landing-visual">
+        <img alt="A lit runway leading toward a green launch beacon." decoding="async" fetchpriority="high" height="630" src="/formidable-products-og.png" width="1200" />
+        <figcaption><span>Project runway</span><strong>The last 15%</strong></figcaption>
+      </figure>
     </section>
   );
 }

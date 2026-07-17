@@ -44,3 +44,10 @@ test('Given the app shell, when a link preview is generated, then it uses the br
   assert.match(layout, /content=\{OG_IMAGE_URL\}/);
   assert.match(layout, /property="og:description" content=\{SITE_DESCRIPTION\}/);
 });
+
+test('Given the landing page, when it renders, then the branded launch visual supports the primary route', async () => {
+  const people = await readFile(new URL('../src/pages/people.tsx', import.meta.url), 'utf8');
+
+  assert.match(people, /class="landing-visual"/);
+  assert.match(people, /src="\/formidable-products-og\.png"/);
+});
