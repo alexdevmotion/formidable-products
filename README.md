@@ -2,7 +2,7 @@
 
 Private project board for the Formidable Founders group: post projects that are 80–95% done, show which seats are still open (and what's on offer — pay, rev-share, equity), and find the people inside the group to finish and launch together.
 
-**Live:** https://formidable-products-teamstockestates-projects.vercel.app
+**Live:** https://formidableproducts.vercel.app
 
 ## Stack (deliberately lean)
 

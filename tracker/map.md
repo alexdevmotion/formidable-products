@@ -10,7 +10,7 @@ Formidable Products — a lean project board for the Formidable Founders group �
 ## Notes
 
 - **Simplicity overrides everything**: architecture, deployment, maintenance. Server-rendered Hono + raw SQL, no SPA, no ORM.
-- Current stack: **Vercel + Neon + Clerk** (see [Vercel migration](tickets/02-vercel-migration.md) for ids and deploy gotchas). Live: https://formidable-products-teamstockestates-projects.vercel.app
+- Current stack: **Vercel + Neon + Clerk** (see [Vercel migration](tickets/02-vercel-migration.md) for ids and deploy gotchas). Live: https://formidableproducts.vercel.app
 - Codex CLI (0.144.4) available locally with full subscription — use for anything needing GPT.
 - Full product vision: `/Users/alex.constantin/Downloads/Finish_Together_Product_Vision.md` (this map covers only the lean v1).
 - Skills to consult: frontend-design (UI), agent-browser (verification).
@@ -22,7 +22,7 @@ Formidable Products — a lean project board for the Formidable Founders group �
 - [Access: gated](tickets/00-decisions.md) — open sign-in, content only for approved members; admin approval; Sites sharing "people you invite".
 - [Repo: local git + markdown tracker](tickets/00-decisions.md) — no GitHub yet.
 - [Sites compatibility & deploy](tickets/01-sites-compatibility-deploy.md) — deployed to ChatGPT Sites, then superseded same day: user judged Sites not suitable.
-- [Vercel + Neon + Clerk migration](tickets/02-vercel-migration.md) — live at https://formidable-products-teamstockestates-projects.vercel.app; D1→Neon, ChatGPT headers→Clerk hosted portal; esbuild pre-bundle to `api/index.js` (Vercel doesn't transpile .tsx), `@hono/node-server@1` vercel adapter, SSO deployment protection disabled.
+- [Vercel + Neon + Clerk migration](tickets/02-vercel-migration.md) — live at https://formidableproducts.vercel.app; D1→Neon, ChatGPT headers→Clerk hosted portal; esbuild pre-bundle to `api/index.js` (Vercel doesn't transpile .tsx), `@hono/node-server@1` vercel adapter, SSO deployment protection disabled.
 
 ## Not yet specified
 
