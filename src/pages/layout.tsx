@@ -83,14 +83,6 @@ export function Layout(props: { title?: string; member: Member | null; publishab
           <span>Formidable Founders — finish together, launch faster.</span>
           <CodexBadge />
         </footer>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `document.addEventListener('submit', function (e) {
-  var btn = e.target.querySelector('button[type=submit]');
-  if (btn && !btn.disabled) { btn.classList.add('loading'); setTimeout(function () { btn.disabled = true; }, 0); }
-});`,
-          }}
-        ></script>
       </body>
     </html>
   );

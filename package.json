@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vercel dev",
     "build": "esbuild src/server.tsx --bundle --format=esm --platform=node --target=node22 --outfile=api/index.js --jsx=automatic --jsx-import-source=hono/jsx --minify --banner:js=\"import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);\"",
-    "check": "tsc --noEmit"
+    "check": "tsc --noEmit",
+    "test": "node --test"
   },
   "dependencies": {
     "@clerk/backend": "^2.0.0",
