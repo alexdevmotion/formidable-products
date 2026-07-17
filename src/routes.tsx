@@ -5,7 +5,7 @@ import { csv, getProject, listInterests, listProjects, query, queryOne, type Mem
 import { Layout } from './pages/layout';
 import { Board } from './pages/board';
 import { ProjectDetail, ProjectForm } from './pages/project';
-import { AdminPage, MembersPage, Pending, ProfileForm, Welcome } from './pages/people';
+import { AdminPage, MembersPage, Pending, ProfileForm, Landing } from './pages/people';
 import { SignInPage, SignOutPage } from './pages/auth';
 
 const app = new Hono<Env>();
@@ -27,33 +27,37 @@ app.get('/sign-in', (c) => {
 
 app.get('/sign-out', (c) => page(c, 'Sign out', <SignOutPage />));
 
-app.get('/welcome', (c) => {
-  const member = c.get('member');
-  if (member?.approved) return c.redirect('/');
-  if (member) return c.redirect('/pending');
-  return page(c, undefined, <Welcome />);
-});
+app.get('/welcome', (c) => c.redirect('/'));
 
 app.get('/pending', (c) => {
   const member = c.get('member');
-  if (!member) return c.redirect('/welcome');
-  if (member.approved) return c.redirect('/');
+  if (!member) return c.redirect('/');
+  if (member.approved) return c.redirect('/board');
   return page(c, 'Pending', <Pending member={member} />);
 });
 
-app.use('*', requireApproved);
-
+// Public: landing for visitors, board for signed-in members.
 app.get('/', async (c) => {
+  const member = c.get('member');
+  if (member) return c.redirect('/board');
+  const [{ n }] = await query<{ n: number }>('SELECT COUNT(*)::int AS n FROM projects');
+  return page(c, undefined, <Landing projectCount={n} />);
+});
+
+// Public: the board is browsable by everyone; posting stays gated.
+app.get('/board', async (c) => {
   const filters = {
     q: c.req.query('q') || undefined,
     role: c.req.query('role') || undefined,
     comp: c.req.query('comp') || undefined,
     status: c.req.query('status') || undefined,
   };
-  const projects = await listProjects(filters);
-  const all = filters.q || filters.role || filters.comp || filters.status ? await listProjects({}) : projects;
-  const roles = [...new Set(all.flatMap((p) => csv(p.missing_roles)))].sort();
-  return page(c, undefined, <Board projects={projects} filters={filters} roles={roles} />);
+  const [projects, roleRows] = await Promise.all([
+    listProjects(filters),
+    query<{ missing_roles: string }>('SELECT missing_roles FROM projects'),
+  ]);
+  const roles = [...new Set(roleRows.flatMap((r) => csv(r.missing_roles)))].sort();
+  return page(c, 'Board', <Board projects={projects} filters={filters} roles={roles} viewer={c.get('member')} />);
 });
 
 function projectFromForm(form: FormData): Omit<Project, 'id' | 'owner_email' | 'status' | 'created_at'> {
@@ -71,9 +75,9 @@ function projectFromForm(form: FormData): Omit<Project, 'id' | 'owner_email' | '
   };
 }
 
-app.get('/projects/new', (c) => page(c, 'Post a project', <ProjectForm action="/projects/new" />));
+app.get('/projects/new', requireApproved, (c) => page(c, 'Post a project', <ProjectForm action="/projects/new" />));
 
-app.post('/projects/new', async (c) => {
+app.post('/projects/new', requireApproved, async (c) => {
   const member = c.get('member') as Member;
   const p = projectFromForm(await c.req.formData());
   if (!p.title || !p.pitch) return c.redirect('/projects/new');
@@ -85,21 +89,22 @@ app.post('/projects/new', async (c) => {
   return c.redirect(`/projects/${row!.id}`);
 });
 
+// Public: project details are browsable; acting on them is gated.
 app.get('/projects/:id', async (c) => {
   const project = await getProject(Number(c.req.param('id')));
   if (!project) return c.notFound();
   const interests = await listInterests(project.id);
-  return page(c, project.title, <ProjectDetail project={project} interests={interests} viewer={c.get('member') as Member} />);
+  return page(c, project.title, <ProjectDetail project={project} interests={interests} viewer={c.get('member')} />);
 });
 
-app.get('/projects/:id/edit', async (c) => {
+app.get('/projects/:id/edit', requireApproved, async (c) => {
   const project = await getProject(Number(c.req.param('id')));
   const member = c.get('member') as Member;
   if (!project || (project.owner_email !== member.email && !member.is_admin)) return c.redirect('/');
   return page(c, 'Edit project', <ProjectForm project={project} action={`/projects/${project.id}/edit`} />);
 });
 
-app.post('/projects/:id/edit', async (c) => {
+app.post('/projects/:id/edit', requireApproved, async (c) => {
   const project = await getProject(Number(c.req.param('id')));
   const member = c.get('member') as Member;
   if (!project || (project.owner_email !== member.email && !member.is_admin)) return c.redirect('/');
@@ -112,7 +117,7 @@ app.post('/projects/:id/edit', async (c) => {
   return c.redirect(`/projects/${project.id}`);
 });
 
-app.post('/projects/:id/status', async (c) => {
+app.post('/projects/:id/status', requireApproved, async (c) => {
   const project = await getProject(Number(c.req.param('id')));
   const member = c.get('member') as Member;
   if (!project || (project.owner_email !== member.email && !member.is_admin)) return c.redirect('/');
@@ -123,7 +128,7 @@ app.post('/projects/:id/status', async (c) => {
   return c.redirect(`/projects/${project.id}`);
 });
 
-app.post('/projects/:id/interest', async (c) => {
+app.post('/projects/:id/interest', requireApproved, async (c) => {
   const project = await getProject(Number(c.req.param('id')));
   const member = c.get('member') as Member;
   if (!project || project.owner_email === member.email) return c.redirect('/');
@@ -136,10 +141,16 @@ app.post('/projects/:id/interest', async (c) => {
   return c.redirect(`/projects/${project.id}`);
 });
 
-app.get('/me', (c) => page(c, 'My profile', <ProfileForm member={c.get('member') as Member} saved={!!c.req.query('saved')} />));
+// Profile is editable as soon as you're signed in (even while pending).
+app.get('/me', (c) => {
+  const member = c.get('member');
+  if (!member) return c.redirect('/sign-in');
+  return page(c, 'My profile', <ProfileForm member={member} saved={!!c.req.query('saved')} />);
+});
 
 app.post('/me', async (c) => {
-  const member = c.get('member') as Member;
+  const member = c.get('member');
+  if (!member) return c.redirect('/sign-in');
   const form = await c.req.formData();
   const text = (k: string) => String(form.get(k) ?? '').trim();
   await query('UPDATE members SET name=$1, headline=$2, skills=$3, contact_url=$4 WHERE email=$5', [

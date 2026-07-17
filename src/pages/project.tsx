@@ -1,10 +1,10 @@
 import { Badges, Runway } from './layout';
 import { COMPENSATION_OPTIONS, STATUS_OPTIONS, csv, type Interest, type Member, type Project } from '../db';
 
-export function ProjectDetail(props: { project: Project; interests: Interest[]; viewer: Member }) {
+export function ProjectDetail(props: { project: Project; interests: Interest[]; viewer: Member | null }) {
   const { project: p, interests, viewer } = props;
-  const isOwner = viewer.email === p.owner_email;
-  const mine = interests.find((i) => i.member_email === viewer.email);
+  const isOwner = viewer?.email === p.owner_email;
+  const mine = viewer ? interests.find((i) => i.member_email === viewer.email) : undefined;
   return (
     <article class="detail">
       <div class="detail-head">
@@ -95,26 +95,30 @@ export function ProjectDetail(props: { project: Project; interests: Interest[]; 
             </li>
           ))}
         </ul>
-        {!isOwner ? (
-          mine ? (
-            <p class="notice">You raised your hand for this one{mine.role ? ` as ${mine.role}` : ''}.</p>
-          ) : (
-            <form class="stack-form" method="post" action={`/projects/${p.id}/interest`}>
-              <h3>I can help</h3>
-              <label>
-                Role you'd take
-                <input name="role" placeholder="e.g. marketing, backend, sales" />
-              </label>
-              <label>
-                Note to {p.owner_name}
-                <textarea name="note" rows={3} placeholder="What you'd bring, and how to reach you"></textarea>
-              </label>
-              <button class="btn btn-primary" type="submit">
-                Raise my hand
-              </button>
-            </form>
-          )
-        ) : null}
+        {isOwner ? null : !viewer ? (
+          <a class="btn btn-primary" href="/sign-in">
+            Sign in to raise your hand
+          </a>
+        ) : !viewer.approved ? (
+          <p class="notice">You can raise your hand once your access is approved.</p>
+        ) : mine ? (
+          <p class="notice">You raised your hand for this one{mine.role ? ` as ${mine.role}` : ''}.</p>
+        ) : (
+          <form class="stack-form" method="post" action={`/projects/${p.id}/interest`}>
+            <h3>I can help</h3>
+            <label>
+              Role you'd take
+              <input name="role" placeholder="e.g. marketing, backend, sales" />
+            </label>
+            <label>
+              Note to {p.owner_name}
+              <textarea name="note" rows={3} placeholder="What you'd bring, and how to reach you"></textarea>
+            </label>
+            <button class="btn btn-primary" type="submit">
+              Raise my hand
+            </button>
+          </form>
+        )}
       </section>
     </article>
   );

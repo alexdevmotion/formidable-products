@@ -603,7 +603,7 @@ input[type='checkbox'] {
   gap: 0.4rem;
 }
 
-/* ---- hero ---- */
+/* ---- hero / landing ---- */
 
 .hero {
   min-height: 55vh;
@@ -612,4 +612,97 @@ input[type='checkbox'] {
   justify-items: start;
   gap: 0.6rem;
   max-width: 760px;
+}
+
+.landing {
+  min-height: 62vh;
+  gap: 1rem;
+}
+
+.landing-runway {
+  width: min(30rem, 100%);
+}
+
+.landing-runway .runway-track {
+  height: 10px;
+}
+
+.landing-runway .runway-pct {
+  font-size: 1.4rem;
+}
+
+.landing-cta {
+  display: flex;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+  margin-top: 0.4rem;
+}
+
+/* ---- footer / codex badge ---- */
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.codex-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.3rem 0.8rem;
+}
+
+.codex-badge:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.codex-icon {
+  display: inline-flex;
+  font-size: 1rem;
+}
+
+/* ---- button loading state ---- */
+
+.btn.loading {
+  position: relative;
+  color: transparent !important;
+  pointer-events: none;
+}
+
+.btn.loading::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 1em;
+  height: 1em;
+  border-radius: 50%;
+  border: 2px solid var(--muted);
+  border-top-color: var(--accent-ink);
+  animation: btn-spin 0.7s linear infinite;
+}
+
+.btn-primary.loading::after {
+  border-color: color-mix(in srgb, var(--accent-ink) 35%, transparent);
+  border-top-color: var(--accent-ink);
+}
+
+@keyframes btn-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn.loading::after {
+    animation: none;
+  }
 }

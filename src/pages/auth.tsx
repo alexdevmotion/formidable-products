@@ -28,7 +28,7 @@ export function SignOutPage() {
   return (
     <section class="hero">
       <p class="lede">Signing out…</p>
-      <OnClerkReady run={`await Clerk.signOut(); location.href = '/welcome';`} />
+      <OnClerkReady run={`await Clerk.signOut(); location.href = '/';`} />
     </section>
   );
 }

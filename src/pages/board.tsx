@@ -1,8 +1,8 @@
 import { Badges, Runway } from './layout';
-import { COMPENSATION_OPTIONS, STATUS_OPTIONS, csv, type BoardFilters, type Project } from '../db';
+import { COMPENSATION_OPTIONS, STATUS_OPTIONS, csv, type BoardFilters, type Member, type Project } from '../db';
 
-export function Board(props: { projects: Project[]; filters: BoardFilters; roles: string[] }) {
-  const { projects, filters, roles } = props;
+export function Board(props: { projects: Project[]; filters: BoardFilters; roles: string[]; viewer: Member | null }) {
+  const { projects, filters, roles, viewer } = props;
   return (
     <>
       <section class="board-head">
@@ -10,9 +10,17 @@ export function Board(props: { projects: Project[]; filters: BoardFilters; roles
           The last <em>15%</em> is a team sport.
         </h1>
         <p class="lede">Projects from the group that are nearly done — and the seats still open to finish them.</p>
-        <a class="btn btn-primary" href="/projects/new">
-          Post a project
-        </a>
+        {viewer?.approved ? (
+          <a class="btn btn-primary" href="/projects/new">
+            Post a project
+          </a>
+        ) : viewer ? (
+          <span class="notice">Your access request is pending — you can browse meanwhile.</span>
+        ) : (
+          <a class="btn btn-primary" href="/sign-in">
+            Sign in to post
+          </a>
+        )}
       </section>
 
       <form class="filters" method="get" action="/">

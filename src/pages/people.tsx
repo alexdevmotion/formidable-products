@@ -1,4 +1,4 @@
-import { Badges } from './layout';
+import { Badges, Runway } from './layout';
 import { csv, type Member } from '../db';
 
 export function ProfileForm(props: { member: Member; saved?: boolean }) {
@@ -94,21 +94,29 @@ export function AdminPage(props: { pending: Member[]; approved: Member[] }) {
   );
 }
 
-export function Welcome() {
+export function Landing(props: { projectCount: number }) {
   return (
-    <section class="hero">
+    <section class="hero landing">
       <p class="eyebrow">Formidable Founders</p>
       <h1>
         Your project is <em>85% done</em>.<br />
         Find the person for the rest.
       </h1>
       <p class="lede">
-        A private board where members of the group post nearly-finished products and team up to launch them —
-        for pay, rev-share, or equity.
+        The board where founders in the group post nearly-finished products and team up to launch them — for
+        pay, rev-share, or equity.
       </p>
-      <a class="btn btn-primary btn-big" href="/sign-in">
-        Sign in to the board
-      </a>
+      <div class="landing-runway">
+        <Runway pct={85} />
+      </div>
+      <div class="landing-cta">
+        <a class="btn btn-primary btn-big" href="/sign-in">
+          Post your project
+        </a>
+        <a class="btn btn-big" href="/board">
+          {props.projectCount > 0 ? `Browse ${props.projectCount} project${props.projectCount === 1 ? '' : 's'}` : 'Browse the board'}
+        </a>
+      </div>
     </section>
   );
 }
