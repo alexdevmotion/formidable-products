@@ -22,7 +22,6 @@ export function Board(props: { projects: Project[]; filters: BoardFilters; roles
   return (
     <>
       <section class="board-head">
-        <p class="eyebrow">Formidable Founders</p>
         <div class="board-head-row">
           <div>
             <h1>

@@ -96,7 +96,6 @@ export function AdminPage(props: { pending: Member[]; approved: Member[] }) {
 export function Landing(props: { projectCount: number }) {
   return (
     <section class="hero landing">
-      <p class="eyebrow">Formidable Founders</p>
       <h1>
         Your project is <em>85% done</em>.<br />
         Find who you need to launch it.

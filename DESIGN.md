@@ -91,12 +91,16 @@ The FF monogram uses two offset, open F forms: an ivory F for the founder and an
 
 - **Structure**: status row, title and pitch, segmented runway, role chips, compensation metadata.
 - **States**: default, hover, focus, empty board.
-- **Layout**: intrinsic responsive grid using `minmax(min(18rem, 100%), 1fr)`.
+- **Layout**: compact intrinsic grid using `auto-fill, minmax(min(15.5rem, 100%), 1fr)` — three to four cards per row at desktop widths; pitch clamps to two lines.
 
 ## 6. Motion & Interaction
 
-- Micro interactions: 140ms cubic-bezier(0.16, 1, 0.3, 1).
-- Sheet and toast: 220ms cubic-bezier(0.16, 1, 0.3, 1).
+- Micro interactions: 140–200ms cubic-bezier(0.16, 1, 0.3, 1) (ease-out-expo). Exits run faster than entrances.
+- Sheet, toast, and dropdown menu: 160–220ms of the same curve.
+- Signature state animation: the runway lights up — the amber fill scales in from the left (600ms) and the threshold marker switches on after it (240ms, delayed). It conveys progress, not decoration.
+- Entrances are fast and stateful: content rises 0.5rem over 300–360ms with at most 150ms of stagger; no slow page-load choreography.
+- Cross-page navigation uses MPA view transitions (`@view-transition`) with a 120–160ms crossfade.
+- Navigation current/hover state is an amber underline that scales in from the left.
 - All motion uses transform and opacity; `prefers-reduced-motion` eliminates non-essential movement.
 
 ## 7. Depth & Surface

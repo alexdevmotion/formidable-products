@@ -111,9 +111,14 @@ h3 { font-size: 1.05rem; font-weight: 700; letter-spacing: -0.02em; }
 
 .main { width: min(100% - 2rem, 75rem); margin-inline: auto; padding: clamp(2rem, 5vw, 4rem) 0 clamp(4rem, 9vw, 7rem); }
 .lede { max-width: 42rem; color: var(--muted-foreground); font-size: 1.05rem; line-height: 1.65; }
-.eyebrow, .sheet-kicker, .card-label { color: var(--subtle-foreground); font-family: var(--mono); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
-.eyebrow { display: inline-flex; align-items: center; gap: var(--space-2); }
-.eyebrow::before { width: 1.4rem; height: 1px; background: var(--primary); box-shadow: var(--glow-primary); content: ''; }
+.sheet-kicker, .card-label { color: var(--subtle-foreground); font-family: var(--mono); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
+
+/* Cross-page transitions: quick crossfade between server-rendered pages. */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation-duration: 120ms; }
+::view-transition-new(root) { animation-duration: 160ms; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(0.5rem); } to { opacity: 1; transform: translateY(0); } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
