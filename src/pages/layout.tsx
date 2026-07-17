@@ -28,7 +28,7 @@ export function Layout(props: { title?: string; member: Member | null; publishab
       <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>{title ? `${title} — Formidable Products` : 'Formidable Products'}</title>
+        <title>{title ? `${title} - Formidable Products` : 'Formidable Products'}</title>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
         <link
@@ -80,7 +80,16 @@ export function Layout(props: { title?: string; member: Member | null; publishab
         </header>
         <main class="main">{children}</main>
         <footer class="footer">
-          <span>Formidable Founders — finish together, launch faster.</span>
+          <span class="footer-tagline">
+            build with codex
+            <span class="footer-location">
+              <svg aria-hidden="true" class="location-pin" viewBox="0 0 24 24">
+                <path d="M12 21s7-5.47 7-12a7 7 0 1 0-14 0c0 6.53 7 12 7 12Z" />
+                <circle cx="12" cy="9" r="2.5" />
+              </svg>
+              Bucharest, Romania
+            </span>
+          </span>
           <CodexBadge />
         </footer>
       </body>

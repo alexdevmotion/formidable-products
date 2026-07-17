@@ -80,7 +80,7 @@ export function ProjectDetail(props: { project: Project; interests: Interest[]; 
       </dl>
 
       <section class="interest">
-        <h2>{interests.length ? `Interested (${interests.length})` : 'No one has raised a hand yet'}</h2>
+        <h2>{interests.length ? `Interested (${interests.length})` : 'No one is interested yet'}</h2>
         <ul class="interest-list">
           {interests.map((i) => (
             <li>
@@ -97,12 +97,12 @@ export function ProjectDetail(props: { project: Project; interests: Interest[]; 
         </ul>
         {isOwner ? null : !viewer ? (
           <a class="btn btn-primary" href="/sign-in">
-            Sign in to raise your hand
+            Sign in to get involved
           </a>
         ) : !viewer.approved ? (
-          <p class="notice">You can raise your hand once your access is approved.</p>
+          <p class="notice">You can get involved once your access is approved.</p>
         ) : mine ? (
-          <p class="notice">You raised your hand for this one{mine.role ? ` as ${mine.role}` : ''}.</p>
+          <p class="notice">You're interested in this one{mine.role ? ` as ${mine.role}` : ''}.</p>
         ) : (
           <form class="stack-form" method="post" action={`/projects/${p.id}/interest`}>
             <h3>I can help</h3>
@@ -115,7 +115,7 @@ export function ProjectDetail(props: { project: Project; interests: Interest[]; 
               <textarea name="note" rows={3} placeholder="What you'd bring, and how to reach you"></textarea>
             </label>
             <button class="btn btn-primary" type="submit">
-              Raise my hand
+              I'm interested
             </button>
           </form>
         )}

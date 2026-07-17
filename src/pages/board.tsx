@@ -7,9 +7,9 @@ export function Board(props: { projects: Project[]; filters: BoardFilters; roles
     <>
       <section class="board-head">
         <h1>
-          The last <em>15%</em> is a team sport.
+          Projects close to launch need the right <em>people</em>.
         </h1>
-        <p class="lede">Projects from the group that are nearly done — and the seats still open to finish them.</p>
+        <p class="lede">Projects from the group that are nearly done. See what help they still need.</p>
         {viewer?.approved ? (
           <a class="btn btn-primary" href="/projects/new">
             Post a project
@@ -56,7 +56,7 @@ export function Board(props: { projects: Project[]; filters: BoardFilters; roles
 
       {projects.length === 0 ? (
         <div class="empty">
-          <p>No projects match. Post the one you're 85% done with.</p>
+          <p>No projects match. Post a project when it is close to launch.</p>
         </div>
       ) : (
         <div class="grid">
@@ -78,7 +78,7 @@ export function Board(props: { projects: Project[]; filters: BoardFilters; roles
               <div class="card-foot">
                 <Badges items={csv(p.compensation)} kind="comp" />
                 <span class="card-interest">
-                  {p.interest_count ? `${p.interest_count} interested` : 'be the first to help'}
+                  {p.interest_count ? `${p.interest_count} interested` : 'be the first to get involved'}
                 </span>
               </div>
             </a>

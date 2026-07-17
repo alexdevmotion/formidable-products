@@ -9,8 +9,8 @@ Which infra, scope, access model, and repo/tracker should Formidable Products v1
 
 ## Resolution (2026-07-17, with the user)
 
-- **Infra**: ChatGPT Sites with native "Sign in with ChatGPT" auth and D1 database. Clerk was requested initially but is impossible on Sites (no third-party auth) — dropped. Testing Sites infra was an explicit user goal.
-- **Scope**: lean board — auth+profiles, project listings (progress %, stack, missing roles, compensation), search/filters, "I'm interested" contact flow. Messaging/reputation later.
-- **Access**: gated — anyone signs in, but content is visible/postable only to admin-approved members. upb.alexander@gmail.com seeded as admin.
+- **Infra**: ChatGPT Sites with native "Sign in with ChatGPT" auth and D1 database. Clerk was requested initially but is impossible on Sites because third-party auth is unavailable. Testing Sites infrastructure was an explicit user goal.
+- **Scope**: a lean board with auth and profiles, project listings (progress %, stack, missing roles, compensation), search and filters, and an "I'm interested" contact flow. Messaging and reputation come later.
+- **Access**: gated. Anyone can sign in, but only admin-approved members can see or post content. upb.alexander@gmail.com is the seeded admin.
 - **Repo/tracker**: local git, wayfinder map as markdown in `tracker/`.
 - Standing directive: **prioritize simplicity** in everything.

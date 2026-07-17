@@ -7,7 +7,7 @@ export function ProfileForm(props: { member: Member; saved?: boolean }) {
     <form class="stack-form form-page" method="post" action="/me">
       <h1>My profile</h1>
       {props.saved ? <p class="notice">Profile saved.</p> : null}
-      <p class="lede">This is what other members see when you raise your hand.</p>
+      <p class="lede">This is what members see on your profile.</p>
       <label>
         Name
         <input name="name" required value={m.name} />
@@ -100,11 +100,11 @@ export function Landing(props: { projectCount: number }) {
       <p class="eyebrow">Formidable Founders</p>
       <h1>
         Your project is <em>85% done</em>.<br />
-        Find the person for the rest.
+        Find who you need to launch it.
       </h1>
       <p class="lede">
-        The board where founders in the group post nearly-finished products and team up to launch them — for
-        pay, rev-share, or equity.
+        Share a product that is close to launch. Find people in the group who can help get it launched. Paid work,
+        revenue share, or equity.
       </p>
       <div class="landing-runway">
         <Runway pct={85} />
@@ -124,9 +124,9 @@ export function Landing(props: { projectCount: number }) {
 export function Pending(props: { member: Member }) {
   return (
     <section class="hero">
-      <h1>Almost in.</h1>
+      <h1>Waiting for approval.</h1>
       <p class="lede">
-        Your request is with the group admin. You'll get access once {props.member.name || 'you'} are confirmed as a
+        An admin needs to approve your request. You'll get access once {props.member.name || 'you'} are confirmed as a
         Formidable Founders member.
       </p>
     </section>
