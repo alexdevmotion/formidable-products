@@ -1,8 +1,17 @@
 import type { Child } from 'hono/jsx';
 import type { Member } from '../db';
 
-export function Layout(props: { title?: string; member: Member | null; children: Child }) {
+function frontendApiFrom(publishableKey: string): string {
+  try {
+    return atob(publishableKey.split('_')[2] ?? '').replace(/\$$/, '');
+  } catch {
+    return '';
+  }
+}
+
+export function Layout(props: { title?: string; member: Member | null; publishableKey?: string; children: Child }) {
   const { title, member, children } = props;
+  const pk = props.publishableKey ?? '';
   return (
     <html lang="en">
       <head>
@@ -16,6 +25,24 @@ export function Layout(props: { title?: string; member: Member | null; children:
           href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;600&display=swap"
         />
         <link rel="stylesheet" href="/styles.css" />
+        {pk ? (
+          <>
+            {/* clerk-js must run on every page: it refreshes the short-lived
+                session cookie; without it, form POSTs fail after ~60s. */}
+            <script
+              async
+              crossorigin="anonymous"
+              data-clerk-publishable-key={pk}
+              src={`https://${frontendApiFrom(pk)}/npm/@clerk/clerk-js@5/dist/clerk.browser.js`}
+            ></script>
+            <script
+              dangerouslySetInnerHTML={{
+                __html:
+                  "window.clerkReady = new Promise(function(res){ window.addEventListener('load', async function(){ await Clerk.load(); res(window.Clerk); }); });",
+              }}
+            ></script>
+          </>
+        ) : null}
       </head>
       <body>
         <header class="topbar">

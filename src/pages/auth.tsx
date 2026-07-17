@@ -1,41 +1,21 @@
-// In-app Clerk sign-in/sign-out via clerk-js. The hosted Account Portal is
-// unusable for dev instances on a real domain (its home URL is a fixed
-// lcl.dev placeholder), so the session is established on our own origin.
+// In-app Clerk sign-in/sign-out. clerk-js itself is loaded by the Layout on
+// every page (it keeps the short-lived session cookie refreshed); these pages
+// only consume the `window.clerkReady` promise the Layout defines.
 
-function frontendApiFrom(publishableKey: string): string {
-  try {
-    return atob(publishableKey.split('_')[2] ?? '').replace(/\$$/, '');
-  } catch {
-    return '';
-  }
-}
-
-function ClerkScript(props: { publishableKey: string; onReady: string }) {
-  const fapi = frontendApiFrom(props.publishableKey);
+function OnClerkReady(props: { run: string }) {
   return (
-    <>
-      <script
-        async
-        crossorigin="anonymous"
-        data-clerk-publishable-key={props.publishableKey}
-        src={`https://${fapi}/npm/@clerk/clerk-js@5/dist/clerk.browser.js`}
-      ></script>
-      <script
-        dangerouslySetInnerHTML={{
-          __html: `window.addEventListener('load', async () => { await Clerk.load(); ${props.onReady} });`,
-        }}
-      ></script>
-    </>
+    <script
+      dangerouslySetInnerHTML={{ __html: `window.clerkReady.then(async (Clerk) => { ${props.run} });` }}
+    ></script>
   );
 }
 
-export function SignInPage(props: { publishableKey: string }) {
+export function SignInPage() {
   return (
     <section class="hero auth-hero">
       <div id="clerk-sign-in"></div>
-      <ClerkScript
-        publishableKey={props.publishableKey}
-        onReady={`
+      <OnClerkReady
+        run={`
           if (Clerk.user) { location.href = '/'; return; }
           Clerk.mountSignIn(document.getElementById('clerk-sign-in'), { forceRedirectUrl: '/', signUpForceRedirectUrl: '/' });
         `}
@@ -44,14 +24,11 @@ export function SignInPage(props: { publishableKey: string }) {
   );
 }
 
-export function SignOutPage(props: { publishableKey: string }) {
+export function SignOutPage() {
   return (
     <section class="hero">
       <p class="lede">Signing out…</p>
-      <ClerkScript
-        publishableKey={props.publishableKey}
-        onReady={`await Clerk.signOut(); location.href = '/welcome';`}
-      />
+      <OnClerkReady run={`await Clerk.signOut(); location.href = '/welcome';`} />
     </section>
   );
 }

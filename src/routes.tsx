@@ -15,17 +15,17 @@ app.use('*', withMember);
 
 const page = (c: Context<Env>, title: string | undefined, body: any) =>
   c.html(
-    <Layout title={title} member={c.get('member')}>
+    <Layout title={title} member={c.get('member')} publishableKey={process.env.CLERK_PUBLISHABLE_KEY}>
       {body}
     </Layout>
   );
 
 app.get('/sign-in', (c) => {
   if (c.get('member')) return c.redirect('/');
-  return page(c, 'Sign in', <SignInPage publishableKey={process.env.CLERK_PUBLISHABLE_KEY ?? ''} />);
+  return page(c, 'Sign in', <SignInPage />);
 });
 
-app.get('/sign-out', (c) => page(c, 'Sign out', <SignOutPage publishableKey={process.env.CLERK_PUBLISHABLE_KEY ?? ''} />));
+app.get('/sign-out', (c) => page(c, 'Sign out', <SignOutPage />));
 
 app.get('/welcome', (c) => {
   const member = c.get('member');
