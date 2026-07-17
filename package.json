@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "wrangler dev",
+    "build": "esbuild src/index.tsx --bundle --format=esm --outfile=dist/index.js --jsx=automatic --jsx-import-source=hono/jsx --minify",
     "check": "tsc --noEmit"
   },
   "dependencies": {
@@ -12,6 +13,7 @@
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20260714.1",
+    "esbuild": "^0.28.1",
     "typescript": "^5.5.0",
     "wrangler": "^4.0.0"
   }
