@@ -1,12 +1,12 @@
 import { Hono } from 'hono';
 import type { Context } from 'hono';
-import { deleteCookie } from 'hono/cookie';
-import { clerkGate, withMember, requireApproved, requireAdmin, signInUrl, type Env } from './auth';
+import { clerkGate, withMember, requireApproved, requireAdmin, type Env } from './auth';
 import { csv, getProject, listInterests, listProjects, query, queryOne, type Member, type Project } from './db';
 import { Layout } from './pages/layout';
 import { Board } from './pages/board';
 import { ProjectDetail, ProjectForm } from './pages/project';
 import { AdminPage, MembersPage, Pending, ProfileForm, Welcome } from './pages/people';
+import { SignInPage, SignOutPage } from './pages/auth';
 
 const app = new Hono<Env>();
 
@@ -21,15 +21,11 @@ const page = (c: Context<Env>, title: string | undefined, body: any) =>
   );
 
 app.get('/sign-in', (c) => {
-  const url = new URL(c.req.url);
-  const origin = url.hostname === 'localhost' || url.hostname === '127.0.0.1' ? url.origin : `https://${url.host}`;
-  return c.redirect(signInUrl(origin));
+  if (c.get('member')) return c.redirect('/');
+  return page(c, 'Sign in', <SignInPage publishableKey={process.env.CLERK_PUBLISHABLE_KEY ?? ''} />);
 });
 
-app.get('/sign-out', (c) => {
-  deleteCookie(c, '__session', { path: '/' });
-  return c.redirect('/welcome');
-});
+app.get('/sign-out', (c) => page(c, 'Sign out', <SignOutPage publishableKey={process.env.CLERK_PUBLISHABLE_KEY ?? ''} />));
 
 app.get('/welcome', (c) => {
   const member = c.get('member');
