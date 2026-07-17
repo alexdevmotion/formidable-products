@@ -5,7 +5,7 @@ title: Formidable Products — way to launch
 
 ## Destination
 
-Formidable Products — a lean project board for the Formidable Founders group — live on ChatGPT Sites, gated to approved members, where members post 80–95%-done projects and find partners to finish and launch them.
+Formidable Products — a lean project board for the Formidable Founders group — live at formidableproducts.vercel.app, gated to approved members, where members post 80–95%-done projects and find partners to finish and launch them.
 
 ## Notes
 
@@ -30,7 +30,6 @@ Formidable Products — a lean project board for the Formidable Founders group �
 - Notifications/digest — do project owners learn about new interest other than by checking the site?
 - Rollout to the group — admin signs in once (links seeded row), shares the URL, approves members at `/admin`; verify full flow with a second real account.
 - Clerk production instance — currently a dev instance (`together-baboon-57.accounts.dev` portal); going custom-domain/production is `clerk deploy` plus `CLERK_SIGN_IN_URL` env.
-- Nicer domain — vercel.app subdomain is clunky; custom domain or shorter project name when it matters.
 - Schema changes — applied via Neon MCP today; future changes need an idempotent-migration convention.
 
 ## Out of scope
