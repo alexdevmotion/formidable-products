@@ -1,8 +1,24 @@
 import { Badges, Runway } from './layout';
 import { COMPENSATION_OPTIONS, STATUS_OPTIONS, csv, type BoardFilters, type Member, type Project } from '../db';
 
+function FilterSelect(props: { name: string; label: string; placeholder: string; options: readonly string[]; value?: string }) {
+  return (
+    <div class="select" data-select>
+      <select aria-label={props.label} data-placeholder={props.placeholder} name={props.name}>
+        <option value="">{props.placeholder}</option>
+        {props.options.map((opt) => (
+          <option value={opt} selected={props.value === opt}>
+            {opt}
+          </option>
+        ))}
+      </select>
+    </div>
+  );
+}
+
 export function Board(props: { projects: Project[]; filters: BoardFilters; roles: string[]; viewer: Member | null }) {
   const { projects, filters, roles, viewer } = props;
+  const hasFilters = Boolean(filters.q || filters.role || filters.comp || filters.status);
   return (
     <>
       <section class="board-head">
@@ -15,9 +31,6 @@ export function Board(props: { projects: Project[]; filters: BoardFilters; roles
             <p class="lede">Projects from the group that are nearly done. See what help they still need.</p>
           </div>
           <div class="board-actions">
-            <button class="btn" data-dialog-open="filters" type="button">
-              Filters
-            </button>
             {viewer?.approved ? (
               <a class="btn btn-primary" href="/projects/new">
                 Post a project
@@ -33,69 +46,35 @@ export function Board(props: { projects: Project[]; filters: BoardFilters; roles
         </div>
       </section>
 
-      <div class="search-summary">
-        <span>{projects.length} projects in view</span>
-        <span>Search by product, pitch, or stack</span>
-      </div>
-
-      <dialog aria-labelledby="filters-title" class="sheet sheet-filter" id="filters">
-        <div class="sheet-head">
-          <div>
-            <p class="sheet-kicker">Board controls</p>
-            <h2 id="filters-title">Refine the board</h2>
+      <section aria-label="Filter projects" class="filterbar" data-filterbar>
+        <form method="get" action="/board">
+          <div class="filter-search">
+            <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.4-3.4" />
+            </svg>
+            <input aria-label="Search projects" type="search" name="q" placeholder="Search product, pitch, or stack" value={filters.q ?? ''} />
           </div>
-          <button aria-label="Close filters" class="icon-button" data-dialog-close type="button">
-            Close
+          <FilterSelect label="Missing role" name="role" options={roles} placeholder="Any missing role" value={filters.role} />
+          <FilterSelect label="Compensation" name="comp" options={COMPENSATION_OPTIONS} placeholder="Any compensation" value={filters.comp} />
+          <FilterSelect label="Project status" name="status" options={STATUS_OPTIONS} placeholder="Any status" value={filters.status} />
+          <button class="btn filter-apply" type="submit">
+            Apply
           </button>
-        </div>
-        <form class="stack-form sheet-form" method="get" action="/board">
-          <label>
-            Search
-            <input type="search" name="q" placeholder="Title, pitch, or stack" value={filters.q ?? ''} />
-          </label>
-          <label>
-            Missing role
-            <select name="role">
-              <option value="">Any missing role</option>
-              {roles.map((r) => (
-                <option value={r} selected={filters.role === r}>
-                  {r}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label>
-            Compensation
-            <select name="comp">
-              <option value="">Any compensation</option>
-              {COMPENSATION_OPTIONS.map((cOpt) => (
-                <option value={cOpt} selected={filters.comp === cOpt}>
-                  {cOpt}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label>
-            Project status
-            <select name="status">
-              <option value="">Any status</option>
-              {STATUS_OPTIONS.map((s) => (
-                <option value={s} selected={filters.status === s}>
-                  {s}
-                </option>
-              ))}
-            </select>
-          </label>
-          <div class="sheet-actions">
-            <a class="btn btn-ghost" href="/board">
+          {hasFilters ? (
+            <a class="filter-clear" href="/board">
               Clear filters
             </a>
-            <button class="btn btn-primary" type="submit">
-              Show projects
-            </button>
-          </div>
+          ) : null}
         </form>
-      </dialog>
+      </section>
+
+      <div class="search-summary">
+        <span>
+          <strong>{projects.length}</strong> project{projects.length === 1 ? '' : 's'} in view
+        </span>
+        <span>{hasFilters ? 'Filtered board' : 'Full board'}</span>
+      </div>
 
       {projects.length === 0 ? (
         <div class="empty">

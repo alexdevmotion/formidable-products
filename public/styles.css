@@ -1,42 +1,44 @@
 :root {
-  --background: oklch(0.18 0.015 320);
-  --surface: oklch(0.22 0.017 320);
-  --surface-raised: oklch(0.27 0.02 320);
-  --surface-sunken: oklch(0.155 0.012 320);
-  --foreground: oklch(0.95 0.012 320);
-  --muted-foreground: oklch(0.72 0.018 320);
-  --subtle-foreground: oklch(0.63 0.018 320);
-  --border: oklch(0.32 0.018 320);
-  --border-faint: oklch(0.95 0.01 320 / 0.06);
-  --border-subtle: oklch(0.95 0.01 320 / 0.08);
-  --border-emphasis: oklch(0.95 0.01 320 / 0.07);
-  --border-strong: oklch(0.95 0.01 320 / 0.1);
-  --primary: oklch(0.73 0.11 300);
-  --primary-hover: oklch(0.78 0.1 300);
-  --primary-foreground: oklch(0.2 0.02 300);
-  --success: oklch(0.78 0.13 150);
-  --warning: oklch(0.78 0.12 75);
-  --destructive: oklch(0.72 0.13 25);
-  --ring: oklch(0.73 0.11 300 / 0.72);
-  --primary-border: oklch(0.73 0.11 300 / 0.48);
-  --primary-border-hover: oklch(0.73 0.11 300 / 0.55);
-  --primary-subtle: oklch(0.73 0.11 300 / 0.1);
-  --primary-text: oklch(0.83 0.08 300);
-  --success-border: oklch(0.78 0.13 150 / 0.34);
-  --surface-translucent: oklch(0.95 0.01 320 / 0.04);
-  --surface-interactive: oklch(0.95 0.01 320 / 0.07);
-  --surface-hover: oklch(0.95 0.01 320 / 0.08);
-  --surface-card: linear-gradient(145deg, oklch(0.25 0.018 320 / 0.94), oklch(0.21 0.014 320 / 0.94));
-  --surface-card-hover: linear-gradient(145deg, oklch(0.28 0.025 320), oklch(0.22 0.017 320));
-  --surface-backdrop: oklch(0.08 0.012 320 / 0.64);
-  --ambient-primary: oklch(0.3 0.022 320 / 0.26);
-  --ambient-secondary: oklch(0.24 0.018 300 / 0.25);
+  --background: oklch(0.165 0.022 240);
+  --surface: oklch(0.2 0.024 240);
+  --surface-raised: oklch(0.245 0.026 240);
+  --surface-sunken: oklch(0.14 0.02 240);
+  --foreground: oklch(0.95 0.012 90);
+  --muted-foreground: oklch(0.74 0.02 240);
+  --subtle-foreground: oklch(0.63 0.02 240);
+  --border: oklch(0.32 0.024 240);
+  --border-faint: oklch(0.95 0.01 90 / 0.06);
+  --border-subtle: oklch(0.95 0.01 90 / 0.08);
+  --border-emphasis: oklch(0.95 0.01 90 / 0.07);
+  --border-strong: oklch(0.95 0.01 90 / 0.1);
+  --primary: oklch(0.8 0.14 75);
+  --primary-hover: oklch(0.85 0.13 78);
+  --primary-foreground: oklch(0.23 0.05 75);
+  --success: oklch(0.8 0.13 160);
+  --warning: oklch(0.78 0.09 230);
+  --destructive: oklch(0.72 0.14 25);
+  --ring: oklch(0.8 0.14 75 / 0.72);
+  --primary-border: oklch(0.8 0.14 75 / 0.45);
+  --primary-border-hover: oklch(0.8 0.14 75 / 0.6);
+  --primary-subtle: oklch(0.8 0.14 75 / 0.11);
+  --primary-text: oklch(0.86 0.1 78);
+  --success-border: oklch(0.8 0.13 160 / 0.34);
+  --surface-translucent: oklch(0.95 0.01 90 / 0.04);
+  --surface-interactive: oklch(0.95 0.01 90 / 0.07);
+  --surface-hover: oklch(0.95 0.01 90 / 0.09);
+  --surface-card: linear-gradient(160deg, oklch(0.235 0.026 240 / 0.94), oklch(0.19 0.022 240 / 0.94));
+  --surface-card-hover: linear-gradient(160deg, oklch(0.27 0.03 240), oklch(0.2 0.024 240));
+  --surface-backdrop: oklch(0.08 0.015 240 / 0.66);
+  --ambient-primary: oklch(0.62 0.11 75 / 0.09);
+  --ambient-secondary: oklch(0.3 0.05 240 / 0.35);
   --radius-sm: 0.5rem;
   --radius: 0.875rem;
   --radius-lg: 1.25rem;
-  --shadow-float: 0 1.5rem 4rem oklch(0.06 0.01 320 / 0.48), 0 0 0 1px oklch(0.95 0.01 320 / 0.05);
-  --shadow-panel: 0 1rem 3rem oklch(0.06 0.01 320 / 0.2);
+  --shadow-float: 0 1.5rem 4rem oklch(0.06 0.012 240 / 0.5), 0 0 0 1px oklch(0.95 0.01 90 / 0.05);
+  --shadow-panel: 0 1rem 3rem oklch(0.06 0.012 240 / 0.22);
+  --glow-primary: 0 0 1.1rem oklch(0.8 0.14 75 / 0.5);
   --display: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+  --serif: 'Instrument Serif', Georgia, serif;
   --mono: 'IBM Plex Mono', ui-monospace, monospace;
   --body: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --space-1: 0.25rem;
@@ -60,8 +62,8 @@ body {
   margin: 0;
   overflow-x: hidden;
   background:
-    radial-gradient(circle at 72% -12%, var(--ambient-primary), transparent 24rem),
-    radial-gradient(circle at 10% 18%, var(--ambient-secondary), transparent 34rem),
+    radial-gradient(ellipse 60rem 26rem at 78% -8%, var(--ambient-primary), transparent),
+    radial-gradient(circle at 8% 14%, var(--ambient-secondary), transparent 36rem),
     var(--background);
   color: var(--foreground);
   font-family: var(--body);
@@ -86,8 +88,8 @@ button { color: inherit; }
 
 h1, h2, h3, p { margin: 0; }
 h1, h2, h3 { font-family: var(--display); text-wrap: balance; }
-h1 { font-size: clamp(2.25rem, 5vw, 4.25rem); font-weight: 700; letter-spacing: -0.055em; line-height: 1.02; }
-h1 em { font-style: normal; }
+h1 { font-size: clamp(2.25rem, 5vw, 4.25rem); font-weight: 700; letter-spacing: -0.045em; line-height: 1.04; }
+h1 em { font-family: var(--serif); font-size: 1.08em; font-style: italic; font-weight: 400; letter-spacing: 0; color: var(--primary-text); }
 h2 { font-size: 1.4rem; font-weight: 700; letter-spacing: -0.035em; line-height: 1.15; }
 h3 { font-size: 1.05rem; font-weight: 700; letter-spacing: -0.02em; }
 
@@ -110,6 +112,8 @@ h3 { font-size: 1.05rem; font-weight: 700; letter-spacing: -0.02em; }
 .main { width: min(100% - 2rem, 75rem); margin-inline: auto; padding: clamp(2rem, 5vw, 4rem) 0 clamp(4rem, 9vw, 7rem); }
 .lede { max-width: 42rem; color: var(--muted-foreground); font-size: 1.05rem; line-height: 1.65; }
 .eyebrow, .sheet-kicker, .card-label { color: var(--subtle-foreground); font-family: var(--mono); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
+.eyebrow { display: inline-flex; align-items: center; gap: var(--space-2); }
+.eyebrow::before { width: 1.4rem; height: 1px; background: var(--primary); box-shadow: var(--glow-primary); content: ''; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }

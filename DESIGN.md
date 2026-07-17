@@ -2,31 +2,31 @@
 
 ## 1. Atmosphere & Identity
 
-A calm, night-ready founder workspace for making the final collaboration decision. The visual signature is a segmented runway: it shows a project’s remaining distance without turning the board into a dashboard. Near-black tonal layers create depth; muted plum is reserved for commitment and the green status signal tells members where help is needed.
+Night-flight runway lights: a dark ink-blue control room where nearly-finished products taxi toward launch. The visual signature is the lit runway — a dashed centerline strip whose amber-lit portion shows how far a project has come, ending in a glowing threshold marker. Signal amber is the single interactive accent (runway lights, commitment, focus); mint green marks open projects that still need people.
 
-The FF monogram uses two offset, open F forms: one for the founder and one for the product. It stays neutral in static identity contexts; action plum remains reserved for interactive states.
+The FF monogram uses two offset, open F forms: an ivory F for the founder and an amber F for the product. Display type is Bricolage Grotesque; emphasized words inside headlines switch to Instrument Serif italic in amber — the one deliberate flourish.
 
 ## 2. Color
 
 ### Palette
 
-| Role | Token | Light | Dark | Usage |
-| --- | --- | --- | --- | --- |
-| Surface/primary | `--background` | `#161417` | `#161417` | Page canvas |
-| Surface/secondary | `--surface` | `#1d1a1e` | `#1d1a1e` | Cards and form panels |
-| Surface/elevated | `--surface-raised` | `#252127` | `#252127` | Sheets, popovers, toast |
-| Text/primary | `--foreground` | `#f3eff2` | `#f3eff2` | Copy and headings |
-| Text/secondary | `--muted-foreground` | `#b3abb2` | `#b3abb2` | Supporting copy and metadata |
-| Border/default | `--border` | `#38323a` | `#38323a` | Dividers and controls |
-| Accent/primary | `--primary` | `#aea5e8` | `#aea5e8` | Primary actions, focus, selected controls |
-| Accent/ink | `--primary-foreground` | `#211d28` | `#211d28` | Text on primary surfaces |
-| Status/success | `--success` | `#75d9a5` | `#75d9a5` | Open-project state |
-| Status/warning | `--warning` | `#e2b978` | `#e2b978` | Matched state |
-| Status/destructive | `--destructive` | `#ee9b9b` | `#ee9b9b` | Destructive actions and errors |
+| Role | Token | Value | Usage |
+| --- | --- | --- | --- |
+| Surface/primary | `--background` | `oklch(0.165 0.022 240)` ≈ `#10161f` | Page canvas |
+| Surface/secondary | `--surface` | `oklch(0.2 0.024 240)` | Cards and form panels |
+| Surface/elevated | `--surface-raised` | `oklch(0.245 0.026 240)` | Sheets, popovers, dropdown menus, toast |
+| Text/primary | `--foreground` | `oklch(0.95 0.012 90)` warm ivory | Copy and headings |
+| Text/secondary | `--muted-foreground` | `oklch(0.74 0.02 240)` | Supporting copy and metadata |
+| Border/default | `--border` | `oklch(0.32 0.024 240)` | Dividers and controls |
+| Accent/primary | `--primary` | `oklch(0.8 0.14 75)` signal amber | Primary actions, focus, runway lights |
+| Accent/ink | `--primary-foreground` | `oklch(0.23 0.05 75)` | Text on amber surfaces |
+| Status/success | `--success` | `oklch(0.8 0.13 160)` mint | Open-project state |
+| Status/info | `--warning` | `oklch(0.78 0.09 230)` sky | Matched state |
+| Status/destructive | `--destructive` | `oklch(0.72 0.14 25)` | Destructive actions and errors |
 
 ### Rules
 
-- Use CSS variables only. Plum signals an action, selection, or keyboard focus; it never decorates static identity or background art. Green is reserved for the open-project state.
+- Use CSS variables only. Amber signals an action, selection, progress, or keyboard focus; it never decorates static body copy. Mint is reserved for the open-project state.
 - State color is always paired with text or a label; color never carries meaning alone.
 
 ## 3. Typography
@@ -40,6 +40,7 @@ The FF monogram uses two offset, open F forms: one for the founder and one for t
 | Metadata | `0.78rem`–`0.85rem` | 400–600 | 1.55 | Footer, badges, and status labels |
 
 - Display: `Bricolage Grotesque`, system sans-serif.
+- Display emphasis (`h1 em`): `Instrument Serif` italic in amber.
 - Metadata: `IBM Plex Mono`, monospace.
 - Body: system UI sans-serif with tabular numerals for counts and progress.
 
@@ -79,6 +80,12 @@ The FF monogram uses two offset, open F forms: one for the founder and one for t
 - **Structure**: fixed polite live region with an icon-free status message and dismiss control.
 - **States**: success, error, informational, disappearing.
 - **Motion**: translate/opacity entry from the bottom-right; no document flow participation.
+
+### Filter bar and select
+
+- **Structure**: always-visible control strip on the board — search field with icon, three select dropdowns (missing role, compensation, status), no-JS Apply button, and a Clear link when filters are active.
+- **Select**: a native `select` progressively enhanced into a shadcn-style trigger + popover listbox (`role="listbox"`/`role="option"`, check mark on the selected option). Choosing an option submits the GET form immediately; with JS disabled the native select plus Apply button does the same job.
+- **Accessibility**: trigger exposes `aria-haspopup`/`aria-expanded`; Arrow/Home/End move the active option, Enter/Space select, Escape and outside click close.
 
 ### Project card
 

@@ -89,6 +89,80 @@ const UI_SCRIPT = `
   document.querySelectorAll('[data-nav-path]').forEach((link) => {
     if (link.getAttribute('data-nav-path') === location.pathname) link.setAttribute('aria-current', 'page');
   });
+
+  // Enhance [data-select] native selects into shadcn-style popover listboxes.
+  const CHEVRON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+  const CHECK = '<svg class="select-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4 10-10"/></svg>';
+  const closers = [];
+  document.querySelectorAll('[data-select]').forEach((wrap) => {
+    const select = wrap.querySelector('select');
+    if (!select) return;
+    const trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.className = 'select-trigger';
+    trigger.setAttribute('aria-haspopup', 'listbox');
+    trigger.setAttribute('aria-expanded', 'false');
+    if (select.getAttribute('aria-label')) trigger.setAttribute('aria-label', select.getAttribute('aria-label'));
+    const value = document.createElement('span');
+    value.className = 'select-value';
+    trigger.append(value);
+    trigger.insertAdjacentHTML('beforeend', CHEVRON);
+    const menu = document.createElement('ul');
+    menu.className = 'select-menu';
+    menu.setAttribute('role', 'listbox');
+    let active = select.selectedIndex;
+    const items = Array.from(select.options).map((opt, i) => {
+      const li = document.createElement('li');
+      li.className = 'select-option';
+      li.setAttribute('role', 'option');
+      li.append(document.createTextNode(opt.textContent));
+      li.insertAdjacentHTML('beforeend', CHECK);
+      li.addEventListener('click', () => pick(i));
+      li.addEventListener('mousemove', () => setActive(i));
+      menu.append(li);
+      return li;
+    });
+    const sync = () => {
+      const i = select.selectedIndex;
+      value.textContent = select.options[i]?.textContent ?? '';
+      if (i <= 0) value.setAttribute('data-placeholder', ''); else value.removeAttribute('data-placeholder');
+      items.forEach((li, j) => li.setAttribute('aria-selected', String(j === i)));
+    };
+    const setActive = (i) => {
+      active = Math.max(0, Math.min(items.length - 1, i));
+      items.forEach((li, j) => { if (j === active) li.setAttribute('data-active', ''); else li.removeAttribute('data-active'); });
+      items[active]?.scrollIntoView({ block: 'nearest' });
+    };
+    const open = () => { close(); menu.setAttribute('data-open', ''); trigger.setAttribute('aria-expanded', 'true'); setActive(select.selectedIndex); };
+    const close = () => { closers.forEach((fn) => fn()); };
+    closers.push(() => { menu.removeAttribute('data-open'); trigger.setAttribute('aria-expanded', 'false'); });
+    const isOpen = () => menu.hasAttribute('data-open');
+    const pick = (i) => {
+      close();
+      if (select.selectedIndex !== i) {
+        select.selectedIndex = i;
+        sync();
+        select.form?.requestSubmit();
+      }
+    };
+    trigger.addEventListener('click', () => (isOpen() ? close() : open()));
+    trigger.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && isOpen()) { event.preventDefault(); close(); }
+      else if ((event.key === 'ArrowDown' || event.key === 'ArrowUp') && !isOpen()) { event.preventDefault(); open(); }
+      else if (event.key === 'ArrowDown' && isOpen()) { event.preventDefault(); setActive(active + 1); }
+      else if (event.key === 'ArrowUp' && isOpen()) { event.preventDefault(); setActive(active - 1); }
+      else if (event.key === 'Home' && isOpen()) { event.preventDefault(); setActive(0); }
+      else if (event.key === 'End' && isOpen()) { event.preventDefault(); setActive(items.length - 1); }
+      else if ((event.key === 'Enter' || event.key === ' ') && isOpen()) { event.preventDefault(); pick(active); }
+    });
+    sync();
+    wrap.append(trigger, menu);
+    wrap.classList.add('enhanced');
+  });
+  document.addEventListener('click', (event) => {
+    if (!event.target.closest('[data-select]')) closers.forEach((fn) => fn());
+  });
+  document.querySelectorAll('[data-filterbar]').forEach((bar) => bar.classList.add('enhanced'));
 `;
 
 export function Layout(props: { title?: string; member: Member | null; publishableKey?: string; children: Child }) {
@@ -99,7 +173,7 @@ export function Layout(props: { title?: string; member: Member | null; publishab
       <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="theme-color" content="#161417" />
+        <meta name="theme-color" content="#10161f" />
         <title>{title ? `${title} - Formidable Products` : 'Formidable Products'}</title>
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <link rel="shortcut icon" href="/favicon.svg" type="image/svg+xml" />
@@ -107,7 +181,7 @@ export function Layout(props: { title?: string; member: Member | null; publishab
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;600&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;600&family=Instrument+Serif:ital@0;1&display=swap"
         />
         <link rel="stylesheet" href="/styles.css" />
         <link rel="stylesheet" href="/components.css" />

@@ -9,11 +9,12 @@ test('Given a completed action, when the next page renders, then feedback is del
   assert.match(layout, /data-toast-region/);
 });
 
-test('Given the project board, when someone refines results, then filters are available in a dialog sheet', async () => {
+test('Given the project board, when someone refines results, then filters are always visible in a filter bar', async () => {
   const board = await readFile(new URL('../src/pages/board.tsx', import.meta.url), 'utf8');
 
-  assert.match(board, /<dialog[^>]*class="sheet sheet-filter"/);
-  assert.match(board, /data-dialog-open="filters"/);
+  assert.match(board, /class="filterbar" data-filterbar/);
+  assert.match(board, /data-select/);
+  assert.doesNotMatch(board, /<dialog/);
 });
 
 test('Given a saved profile, when the profile form renders, then no inline saved alert shifts the form', async () => {

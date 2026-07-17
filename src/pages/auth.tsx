@@ -15,21 +15,21 @@ const APPEARANCE = `
   var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
   var appearance = {
     variables: dark ? {
-      colorBackground: '#171e26',
-      colorText: '#e8edf2',
-      colorTextSecondary: '#93a0ad',
-      colorInputBackground: '#10151b',
-      colorInputText: '#e8edf2',
-      colorNeutral: '#e8edf2',
-      colorPrimary: '#5c74ff',
-      colorTextOnPrimaryBackground: '#ffffff',
+      colorBackground: '#161d27',
+      colorText: '#f2f0ea',
+      colorTextSecondary: '#9aa5b1',
+      colorInputBackground: '#0f151d',
+      colorInputText: '#f2f0ea',
+      colorNeutral: '#f2f0ea',
+      colorPrimary: '#e8a13f',
+      colorTextOnPrimaryBackground: '#241503',
       colorShimmer: 'rgba(255,255,255,0.08)',
       borderRadius: '14px'
     } : {
       colorBackground: '#ffffff',
       colorText: '#141b22',
       colorTextSecondary: '#5b6773',
-      colorPrimary: '#2745f5',
+      colorPrimary: '#b06f10',
       colorTextOnPrimaryBackground: '#ffffff',
       borderRadius: '14px'
     }
