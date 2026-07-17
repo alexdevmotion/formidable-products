@@ -1,0 +1,37 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import test from 'node:test';
+
+test('Given a completed action, when the next page renders, then feedback is delivered through the toast region', async () => {
+  const layout = await readFile(new URL('../src/pages/layout.tsx', import.meta.url), 'utf8');
+
+  assert.match(layout, /aria-live="polite"/);
+  assert.match(layout, /data-toast-region/);
+});
+
+test('Given the project board, when someone refines results, then filters are available in a dialog sheet', async () => {
+  const board = await readFile(new URL('../src/pages/board.tsx', import.meta.url), 'utf8');
+
+  assert.match(board, /<dialog[^>]*class="sheet sheet-filter"/);
+  assert.match(board, /data-dialog-open="filters"/);
+});
+
+test('Given a saved profile, when the profile form renders, then no inline saved alert shifts the form', async () => {
+  const people = await readFile(new URL('../src/pages/people.tsx', import.meta.url), 'utf8');
+
+  assert.doesNotMatch(people, /props\.saved/);
+  assert.doesNotMatch(people, /Profile saved\./);
+});
+
+test('Given the app shell, when it renders, then the FF mark is available as its favicon and wordmark', async () => {
+  const [layout, favicon, logo] = await Promise.all([
+    readFile(new URL('../src/pages/layout.tsx', import.meta.url), 'utf8'),
+    readFile(new URL('../public/favicon.svg', import.meta.url), 'utf8'),
+    readFile(new URL('../public/logo.svg', import.meta.url), 'utf8'),
+  ]);
+
+  assert.match(layout, /href="\/favicon\.svg"/);
+  assert.match(layout, /src="\/logo\.svg"/);
+  assert.match(favicon, /viewBox="0 0 64 64"/);
+  assert.match(logo, /viewBox="0 0 64 64"/);
+});

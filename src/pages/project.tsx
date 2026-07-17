@@ -19,24 +19,46 @@ export function ProjectDetail(props: { project: Project; interests: Interest[]; 
         </div>
         {isOwner ? (
           <div class="detail-actions">
+            <button class="btn" data-dialog-open="project-actions" type="button">
+              Manage project
+            </button>
+          </div>
+        ) : null}
+      </div>
+
+      {isOwner ? (
+        <dialog aria-labelledby="project-actions-title" class="sheet sheet-project" id="project-actions">
+          <div class="sheet-head">
+            <div>
+              <p class="sheet-kicker">Project controls</p>
+              <h2 id="project-actions-title">{p.title}</h2>
+            </div>
+            <button aria-label="Close project controls" class="icon-button" data-dialog-close type="button">
+              Close
+            </button>
+          </div>
+          <div class="stack-form sheet-form">
             <a class="btn" href={`/projects/${p.id}/edit`}>
-              Edit
+              Edit project details
             </a>
-            <form method="post" action={`/projects/${p.id}/status`}>
-              <select name="status">
-                {STATUS_OPTIONS.map((s) => (
-                  <option value={s} selected={p.status === s}>
-                    {s}
-                  </option>
-                ))}
-              </select>
-              <button class="btn" type="submit">
+            <form class="stack-form" method="post" action={`/projects/${p.id}/status`}>
+              <label>
+                Project status
+                <select name="status">
+                  {STATUS_OPTIONS.map((s) => (
+                    <option value={s} selected={p.status === s}>
+                      {s}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <button class="btn btn-primary" type="submit">
                 Update status
               </button>
             </form>
           </div>
-        ) : null}
-      </div>
+        </dialog>
+      ) : null}
 
       <Runway pct={p.progress_pct} />
 

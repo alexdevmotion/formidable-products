@@ -4,6 +4,8 @@
 
 A calm, night-ready founder workspace for making the final collaboration decision. The visual signature is a segmented runway: it shows a project’s remaining distance without turning the board into a dashboard. Near-black tonal layers create depth; muted plum is reserved for commitment and the green status signal tells members where help is needed.
 
+The FF monogram uses two offset, open F forms: one for the founder and one for the product. It stays neutral in static identity contexts; action plum remains reserved for interactive states.
+
 ## 2. Color
 
 ### Palette
@@ -18,13 +20,13 @@ A calm, night-ready founder workspace for making the final collaboration decisio
 | Border/default | `--border` | `#38323a` | `#38323a` | Dividers and controls |
 | Accent/primary | `--primary` | `#aea5e8` | `#aea5e8` | Primary actions, focus, selected controls |
 | Accent/ink | `--primary-foreground` | `#211d28` | `#211d28` | Text on primary surfaces |
-| Status/success | `--success` | `#75d9a5` | `#75d9a5` | Open state and confirmation |
+| Status/success | `--success` | `#75d9a5` | `#75d9a5` | Open-project state |
 | Status/warning | `--warning` | `#e2b978` | `#e2b978` | Matched state |
 | Status/destructive | `--destructive` | `#ee9b9b` | `#ee9b9b` | Destructive actions and errors |
 
 ### Rules
 
-- Use CSS variables only. Plum signals an action, selection, or keyboard focus, never decoration.
+- Use CSS variables only. Plum signals an action, selection, or keyboard focus; it never decorates static identity or background art. Green is reserved for the open-project state.
 - State color is always paired with text or a label; color never carries meaning alone.
 
 ## 3. Typography

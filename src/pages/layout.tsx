@@ -20,6 +20,77 @@ export function CodexBadge() {
   );
 }
 
+function NavLinks(props: { member: Member | null; mobile?: boolean }) {
+  const className = props.mobile ? 'nav nav-sheet' : 'nav';
+  return (
+    <nav class={className} aria-label={props.mobile ? 'Mobile navigation' : 'Primary navigation'}>
+      <a data-nav-path="/board" href="/board">
+        Board
+      </a>
+      <a data-nav-path="/members" href="/members">
+        Members
+      </a>
+      {props.member ? (
+        <>
+          <a data-nav-path="/me" href="/me">
+            My profile
+          </a>
+          {props.member.is_admin ? (
+            <a data-nav-path="/admin" href="/admin">
+              Admin
+            </a>
+          ) : null}
+          <a class="nav-quiet" href="/sign-out">
+            Sign out
+          </a>
+        </>
+      ) : (
+        <a class="btn btn-primary" href="/sign-in">
+          Sign in
+        </a>
+      )}
+    </nav>
+  );
+}
+
+const UI_SCRIPT = `
+  const messages = {
+    'profile-saved': 'Profile saved.',
+    'project-published': 'Project published to the board.',
+    'project-updated': 'Project changes saved.',
+    'status-updated': 'Project status updated.',
+    'interest-saved': 'You raised your hand for this project.',
+    'member-approved': 'Member approved.',
+    'member-removed': 'Member removed.'
+  };
+  const openDialog = (id) => document.getElementById(id)?.showModal();
+  document.querySelectorAll('[data-dialog-open]').forEach((button) => {
+    button.addEventListener('click', () => openDialog(button.dataset.dialogOpen));
+  });
+  document.querySelectorAll('[data-dialog-close]').forEach((button) => {
+    button.addEventListener('click', () => button.closest('dialog')?.close());
+  });
+  document.querySelectorAll('dialog').forEach((dialog) => {
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+  });
+  const toastKey = new URLSearchParams(location.search).get('toast');
+  const toastRegion = document.querySelector('[data-toast-region]');
+  if (toastKey && messages[toastKey] && toastRegion) {
+    const toast = document.createElement('div');
+    toast.className = 'toast toast-success';
+    toast.innerHTML = '<span>' + messages[toastKey] + '</span><button type="button" aria-label="Dismiss notification">Dismiss</button>';
+    toast.querySelector('button')?.addEventListener('click', () => toast.remove());
+    toastRegion.append(toast);
+    history.replaceState({}, '', location.pathname + location.hash);
+    window.setTimeout(() => toast.remove(), 5000);
+  }
+  document.querySelectorAll('[data-nav-path]').forEach((link) => {
+    if (link.getAttribute('data-nav-path') === location.pathname) link.setAttribute('aria-current', 'page');
+  });
+`;
+
 export function Layout(props: { title?: string; member: Member | null; publishableKey?: string; children: Child }) {
   const { title, member, children } = props;
   const pk = props.publishableKey ?? '';
@@ -28,7 +99,10 @@ export function Layout(props: { title?: string; member: Member | null; publishab
       <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="theme-color" content="#161417" />
         <title>{title ? `${title} - Formidable Products` : 'Formidable Products'}</title>
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <link rel="shortcut icon" href="/favicon.svg" type="image/svg+xml" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
         <link
@@ -36,6 +110,8 @@ export function Layout(props: { title?: string; member: Member | null; publishab
           href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;600&display=swap"
         />
         <link rel="stylesheet" href="/styles.css" />
+        <link rel="stylesheet" href="/components.css" />
+        <link rel="stylesheet" href="/pages.css" />
         {pk ? (
           <>
             {/* clerk-js must run on every page: it refreshes the short-lived
@@ -56,29 +132,31 @@ export function Layout(props: { title?: string; member: Member | null; publishab
         ) : null}
       </head>
       <body>
+        <a class="skip-link" href="#main-content">
+          Skip to content
+        </a>
         <header class="topbar">
           <a class="wordmark" href="/">
-            Formidable<span>Products</span>
+            <img alt="" aria-hidden="true" class="brand-mark" height="28" src="/logo.svg" width="28" />
+            <span>Formidable</span><span>Products</span>
           </a>
-          <nav class="nav">
-            <a href="/board">Board</a>
-            <a href="/members">Members</a>
-            {member ? (
-              <>
-                <a href="/me">My profile</a>
-                {member.is_admin ? <a href="/admin">Admin</a> : null}
-                <a class="nav-quiet" href="/sign-out">
-                  Sign out
-                </a>
-              </>
-            ) : (
-              <a class="btn btn-primary" href="/sign-in">
-                Sign in
-              </a>
-            )}
-          </nav>
+          <NavLinks member={member} />
+          <button aria-controls="mobile-navigation" class="menu-trigger" data-dialog-open="mobile-navigation" type="button">
+            Menu
+          </button>
         </header>
-        <main class="main">{children}</main>
+        <dialog aria-labelledby="mobile-navigation-title" class="sheet sheet-nav" id="mobile-navigation">
+          <div class="sheet-head">
+            <h2 class="sheet-kicker" id="mobile-navigation-title">
+              Navigation
+            </h2>
+            <button aria-label="Close menu" class="icon-button" data-dialog-close type="button">
+              Close
+            </button>
+          </div>
+          <NavLinks member={member} mobile />
+        </dialog>
+        <main class="main" id="main-content">{children}</main>
         <footer class="footer">
           <span class="footer-tagline">
             build with codex
@@ -92,6 +170,8 @@ export function Layout(props: { title?: string; member: Member | null; publishab
           </span>
           <CodexBadge />
         </footer>
+        <div aria-live="polite" class="toast-region" data-toast-region role="status"></div>
+        <script dangerouslySetInnerHTML={{ __html: UI_SCRIPT }}></script>
       </body>
     </html>
   );

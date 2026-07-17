@@ -1,12 +1,11 @@
 import { Badges, Runway } from './layout';
 import { csv, type Member } from '../db';
 
-export function ProfileForm(props: { member: Member; saved?: boolean }) {
+export function ProfileForm(props: { member: Member }) {
   const m = props.member;
   return (
     <form class="stack-form form-page" method="post" action="/me">
       <h1>My profile</h1>
-      {props.saved ? <p class="notice">Profile saved.</p> : null}
       <p class="lede">This is what members see on your profile.</p>
       <label>
         Name

@@ -86,7 +86,7 @@ app.post('/projects/new', requireApproved, async (c) => {
      VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING id`,
     [member.email, p.title, p.pitch, p.description, p.progress_pct, p.stack, p.demo_url, p.missing_roles, p.compensation, p.timeline]
   );
-  return c.redirect(`/projects/${row!.id}`);
+  return c.redirect(`/projects/${row!.id}?toast=project-published`);
 });
 
 // Public: project details are browsable; acting on them is gated.
@@ -114,7 +114,7 @@ app.post('/projects/:id/edit', requireApproved, async (c) => {
     `UPDATE projects SET title=$1, pitch=$2, description=$3, progress_pct=$4, stack=$5, demo_url=$6, missing_roles=$7, compensation=$8, timeline=$9 WHERE id=$10`,
     [p.title, p.pitch, p.description, p.progress_pct, p.stack, p.demo_url, p.missing_roles, p.compensation, p.timeline, project.id]
   );
-  return c.redirect(`/projects/${project.id}`);
+  return c.redirect(`/projects/${project.id}?toast=project-updated`);
 });
 
 app.post('/projects/:id/status', requireApproved, async (c) => {
@@ -125,7 +125,7 @@ app.post('/projects/:id/status', requireApproved, async (c) => {
   if (['open', 'matched', 'launched'].includes(status)) {
     await query('UPDATE projects SET status=$1 WHERE id=$2', [status, project.id]);
   }
-  return c.redirect(`/projects/${project.id}`);
+  return c.redirect(`/projects/${project.id}?toast=status-updated`);
 });
 
 app.post('/projects/:id/interest', requireApproved, async (c) => {
@@ -138,14 +138,14 @@ app.post('/projects/:id/interest', requireApproved, async (c) => {
      ON CONFLICT (project_id, member_email) DO UPDATE SET role = EXCLUDED.role, note = EXCLUDED.note`,
     [project.id, member.email, String(form.get('role') ?? '').trim(), String(form.get('note') ?? '').trim()]
   );
-  return c.redirect(`/projects/${project.id}`);
+  return c.redirect(`/projects/${project.id}?toast=interest-saved`);
 });
 
 // Profile is editable as soon as you're signed in (even while pending).
 app.get('/me', (c) => {
   const member = c.get('member');
   if (!member) return c.redirect('/sign-in');
-  return page(c, 'My profile', <ProfileForm member={member} saved={!!c.req.query('saved')} />);
+  return page(c, 'My profile', <ProfileForm member={member} />);
 });
 
 app.post('/me', async (c) => {
@@ -160,7 +160,7 @@ app.post('/me', async (c) => {
     text('contact_url'),
     member.email,
   ]);
-  return c.redirect('/me?saved=1');
+  return c.redirect('/me?toast=profile-saved');
 });
 
 app.get('/members', async (c) => {
@@ -188,7 +188,7 @@ app.post('/admin', requireAdmin, async (c) => {
       await query('DELETE FROM members WHERE email = $1 AND approved = 0 AND is_admin = 0', [email]);
     }
   }
-  return c.redirect('/admin');
+  return c.redirect(`/admin?toast=${action === 'approve' ? 'member-approved' : 'member-removed'}`);
 });
 
 export default app;
