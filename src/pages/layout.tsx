@@ -1,6 +1,10 @@
 import type { Child } from 'hono/jsx';
 import type { Member } from '../db';
 
+const SITE_URL = 'https://formidableproducts.vercel.app';
+const SITE_DESCRIPTION = 'Projects close to launch need the right people.';
+const OG_IMAGE_URL = `${SITE_URL}/formidable-products-og.png`;
+
 function frontendApiFrom(publishableKey: string): string {
   try {
     return atob(publishableKey.split('_')[2] ?? '').replace(/\$$/, '');
@@ -182,6 +186,20 @@ export function Layout(props: { title?: string; member: Member | null; publishab
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="theme-color" content="#10161f" />
+        <meta name="description" content={SITE_DESCRIPTION} />
+        <link rel="canonical" href={SITE_URL} />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Formidable Products" />
+        <meta property="og:title" content={SITE_DESCRIPTION} />
+        <meta property="og:description" content={SITE_DESCRIPTION} />
+        <meta property="og:url" content={SITE_URL} />
+        <meta property="og:image" content={OG_IMAGE_URL} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={SITE_DESCRIPTION} />
+        <meta name="twitter:description" content={SITE_DESCRIPTION} />
+        <meta name="twitter:image" content={OG_IMAGE_URL} />
         <title>{title ? `${title} - Formidable Products` : 'Formidable Products'}</title>
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <link rel="shortcut icon" href="/favicon.svg" type="image/svg+xml" />
@@ -261,15 +279,25 @@ export function Layout(props: { title?: string; member: Member | null; publishab
   );
 }
 
-export function Runway(props: { pct: number }) {
+export function Runway(props: { pct: number; fromPct?: number }) {
   const pct = Math.max(0, Math.min(100, props.pct));
+  const fromPct = props.fromPct === undefined ? undefined : Math.max(0, Math.min(pct, props.fromPct));
+  const progressStart = fromPct ?? 0;
+  const isProgressing = fromPct !== undefined && fromPct < pct;
+  const progressStyle = isProgressing
+    ? `--runway-start-position:${progressStart}%;--runway-delta-distance:${pct - progressStart}cqw;--runway-start-scale:${progressStart / pct};`
+    : undefined;
   return (
-    <div class="runway" role="img" aria-label={`${pct}% complete`}>
-      <div class="runway-track">
+    <div class={isProgressing ? 'runway runway-progress' : 'runway'} role="img" aria-label={isProgressing ? `Progressing from ${fromPct}% to ${pct}% complete` : `${pct}% complete`}>
+      <div class="runway-track" style={progressStyle}>
         <div class="runway-fill" style={`width:${pct}%`}></div>
+        {isProgressing ? <div aria-hidden="true" class="runway-final-leg"></div> : null}
         <div class="runway-marker" style={`left:${pct}%`}></div>
       </div>
-      <span class="runway-pct">{pct}%</span>
+      <span class="runway-pct">
+        {isProgressing ? <span class="runway-pct-start">{fromPct}%</span> : null}
+        <span class={isProgressing ? 'runway-pct-end' : undefined}>{pct}%</span>
+      </span>
     </div>
   );
 }

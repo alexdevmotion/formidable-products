@@ -36,3 +36,18 @@ test('Given the app shell, when it renders, then the FF mark is available as its
   assert.match(favicon, /viewBox="0 0 64 64"/);
   assert.match(logo, /viewBox="0 0 64 64"/);
 });
+
+test('Given the app shell, when a link preview is generated, then it uses the branded social image and value proposition', async () => {
+  const layout = await readFile(new URL('../src/pages/layout.tsx', import.meta.url), 'utf8');
+
+  assert.match(layout, /property="og:image"/);
+  assert.match(layout, /content=\{OG_IMAGE_URL\}/);
+  assert.match(layout, /property="og:description" content=\{SITE_DESCRIPTION\}/);
+});
+
+test('Given the landing page, when it renders, then the branded launch visual supports the primary route', async () => {
+  const people = await readFile(new URL('../src/pages/people.tsx', import.meta.url), 'utf8');
+
+  assert.match(people, /class="landing-visual"/);
+  assert.match(people, /src="\/formidable-products-og\.png"/);
+});
