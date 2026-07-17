@@ -12,7 +12,7 @@ Thanks for helping improve the board for Formidable founders.
 
 1. Fork the repository and create a focused branch.
 2. Make the smallest change that solves the problem.
-3. Run `npm run check`, `npm test`, and `npm run build`.
+3. Run `pnpm check`, `pnpm test`, and `pnpm build`.
 4. Open a pull request against `main` that explains the user-visible change and how you tested it.
 
 `main` is protected. Contributors cannot push directly to it or merge their own pull requests. The repository owner must review and approve every pull request before it can merge.

@@ -11,8 +11,8 @@ Builders are welcome to contribute. Please read [CONTRIBUTING.md](CONTRIBUTING.m
 ## Local development
 
 ```sh
-npm install
-npm run dev
+pnpm install
+pnpm dev
 ```
 
 The app uses Vercel, Clerk, and Neon Postgres. Create `.env.local` with the required Clerk and database values; do not commit it. Without Clerk keys, `DEV_USER` (`email|name`) works only on localhost.
@@ -20,9 +20,9 @@ The app uses Vercel, Clerk, and Neon Postgres. Create `.env.local` with the requ
 ## Checks and deployment
 
 ```sh
-npm run check
-npm test
-npm run build
+pnpm check
+pnpm test
+pnpm build
 ```
 
 Vercel deploys the production app. The build bundles `src/server.tsx` into the ignored `api/index.js` artifact.
