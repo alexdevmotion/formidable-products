@@ -98,7 +98,7 @@ export function Landing(props: { projectCount: number }) {
     <section class="hero landing">
       <h1>
         Your project is <em>85% done</em>.<br />
-        Find who you need to launch it.
+        Find who you need to launch{'\u00a0'}it.
       </h1>
       <p class="lede">
         Share a product that is close to launch. Find people in the group who can help get it launched. Paid work,
