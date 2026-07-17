@@ -1,0 +1,176 @@
+import { Hono } from 'hono';
+import type { Context } from 'hono';
+import { withMember, requireApproved, requireAdmin, type Env } from './auth';
+import { csv, getProject, listInterests, listProjects, type Member, type Project } from './db';
+import { Layout } from './pages/layout';
+import { Board } from './pages/board';
+import { ProjectDetail, ProjectForm } from './pages/project';
+import { AdminPage, MembersPage, Pending, ProfileForm, Welcome } from './pages/people';
+
+const app = new Hono<Env>();
+
+app.use('*', withMember);
+
+const page = (c: Context<Env>, title: string | undefined, body: any) =>
+  c.html(
+    <Layout title={title} member={c.get('member')}>
+      {body}
+    </Layout>
+  );
+
+app.get('/welcome', (c) => {
+  const member = c.get('member');
+  if (member?.approved) return c.redirect('/');
+  if (member) return c.redirect('/pending');
+  return page(c, undefined, <Welcome />);
+});
+
+app.get('/pending', (c) => {
+  const member = c.get('member');
+  if (!member) return c.redirect('/welcome');
+  if (member.approved) return c.redirect('/');
+  return page(c, 'Pending', <Pending member={member} />);
+});
+
+app.use('*', requireApproved);
+
+app.get('/', async (c) => {
+  const filters = {
+    q: c.req.query('q') || undefined,
+    role: c.req.query('role') || undefined,
+    comp: c.req.query('comp') || undefined,
+    status: c.req.query('status') || undefined,
+  };
+  const projects = await listProjects(c.env.DB, filters);
+  const all = filters.q || filters.role || filters.comp || filters.status
+    ? await listProjects(c.env.DB, {})
+    : projects;
+  const roles = [...new Set(all.flatMap((p) => csv(p.missing_roles)))].sort();
+  return page(c, undefined, <Board projects={projects} filters={filters} roles={roles} />);
+});
+
+function projectFromForm(form: FormData): Omit<Project, 'id' | 'owner_email' | 'status' | 'created_at'> {
+  const text = (k: string) => String(form.get(k) ?? '').trim();
+  return {
+    title: text('title'),
+    pitch: text('pitch'),
+    description: text('description'),
+    progress_pct: Math.max(50, Math.min(99, Number(text('progress_pct')) || 85)),
+    stack: text('stack'),
+    demo_url: text('demo_url'),
+    missing_roles: text('missing_roles'),
+    compensation: form.getAll('compensation').map(String).join(','),
+    timeline: text('timeline'),
+  };
+}
+
+app.get('/projects/new', (c) => page(c, 'Post a project', <ProjectForm action="/projects/new" />));
+
+app.post('/projects/new', async (c) => {
+  const member = c.get('member') as Member;
+  const p = projectFromForm(await c.req.formData());
+  if (!p.title || !p.pitch) return c.redirect('/projects/new');
+  const res = await c.env.DB.prepare(
+    `INSERT INTO projects (owner_email, title, pitch, description, progress_pct, stack, demo_url, missing_roles, compensation, timeline)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+  )
+    .bind(member.email, p.title, p.pitch, p.description, p.progress_pct, p.stack, p.demo_url, p.missing_roles, p.compensation, p.timeline)
+    .run();
+  return c.redirect(`/projects/${res.meta.last_row_id}`);
+});
+
+app.get('/projects/:id', async (c) => {
+  const project = await getProject(c.env.DB, Number(c.req.param('id')));
+  if (!project) return c.notFound();
+  const interests = await listInterests(c.env.DB, project.id);
+  return page(c, project.title, <ProjectDetail project={project} interests={interests} viewer={c.get('member') as Member} />);
+});
+
+app.get('/projects/:id/edit', async (c) => {
+  const project = await getProject(c.env.DB, Number(c.req.param('id')));
+  const member = c.get('member') as Member;
+  if (!project || (project.owner_email !== member.email && !member.is_admin)) return c.redirect('/');
+  return page(c, 'Edit project', <ProjectForm project={project} action={`/projects/${project.id}/edit`} />);
+});
+
+app.post('/projects/:id/edit', async (c) => {
+  const project = await getProject(c.env.DB, Number(c.req.param('id')));
+  const member = c.get('member') as Member;
+  if (!project || (project.owner_email !== member.email && !member.is_admin)) return c.redirect('/');
+  const p = projectFromForm(await c.req.formData());
+  if (!p.title || !p.pitch) return c.redirect(`/projects/${project.id}/edit`);
+  await c.env.DB.prepare(
+    `UPDATE projects SET title=?, pitch=?, description=?, progress_pct=?, stack=?, demo_url=?, missing_roles=?, compensation=?, timeline=? WHERE id=?`
+  )
+    .bind(p.title, p.pitch, p.description, p.progress_pct, p.stack, p.demo_url, p.missing_roles, p.compensation, p.timeline, project.id)
+    .run();
+  return c.redirect(`/projects/${project.id}`);
+});
+
+app.post('/projects/:id/status', async (c) => {
+  const project = await getProject(c.env.DB, Number(c.req.param('id')));
+  const member = c.get('member') as Member;
+  if (!project || (project.owner_email !== member.email && !member.is_admin)) return c.redirect('/');
+  const status = String((await c.req.formData()).get('status'));
+  if (['open', 'matched', 'launched'].includes(status)) {
+    await c.env.DB.prepare('UPDATE projects SET status=? WHERE id=?').bind(status, project.id).run();
+  }
+  return c.redirect(`/projects/${project.id}`);
+});
+
+app.post('/projects/:id/interest', async (c) => {
+  const project = await getProject(c.env.DB, Number(c.req.param('id')));
+  const member = c.get('member') as Member;
+  if (!project || project.owner_email === member.email) return c.redirect('/');
+  const form = await c.req.formData();
+  await c.env.DB.prepare(
+    'INSERT OR REPLACE INTO interests (project_id, member_email, role, note) VALUES (?, ?, ?, ?)'
+  )
+    .bind(project.id, member.email, String(form.get('role') ?? '').trim(), String(form.get('note') ?? '').trim())
+    .run();
+  return c.redirect(`/projects/${project.id}`);
+});
+
+app.get('/me', (c) => page(c, 'My profile', <ProfileForm member={c.get('member') as Member} saved={!!c.req.query('saved')} />));
+
+app.post('/me', async (c) => {
+  const member = c.get('member') as Member;
+  const form = await c.req.formData();
+  const text = (k: string) => String(form.get(k) ?? '').trim();
+  await c.env.DB.prepare('UPDATE members SET name=?, headline=?, skills=?, contact_url=? WHERE email=?')
+    .bind(text('name') || member.name, text('headline'), text('skills'), text('contact_url'), member.email)
+    .run();
+  return c.redirect('/me?saved=1');
+});
+
+app.get('/members', async (c) => {
+  const { results } = await c.env.DB
+    .prepare('SELECT * FROM members WHERE approved = 1 ORDER BY name')
+    .all<Member>();
+  return page(c, 'Members', <MembersPage members={results} />);
+});
+
+app.get('/admin', requireAdmin, async (c) => {
+  const { results } = await c.env.DB.prepare('SELECT * FROM members ORDER BY created_at DESC').all<Member>();
+  return page(
+    c,
+    'Admin',
+    <AdminPage pending={results.filter((m) => !m.approved)} approved={results.filter((m) => !!m.approved)} />
+  );
+});
+
+app.post('/admin', requireAdmin, async (c) => {
+  const form = await c.req.formData();
+  const email = String(form.get('email') ?? '').toLowerCase();
+  const action = String(form.get('action') ?? '');
+  if (email) {
+    if (action === 'approve') {
+      await c.env.DB.prepare('UPDATE members SET approved = 1 WHERE email = ?').bind(email).run();
+    } else if (action === 'reject') {
+      await c.env.DB.prepare('DELETE FROM members WHERE email = ? AND approved = 0 AND is_admin = 0').bind(email).run();
+    }
+  }
+  return c.redirect('/admin');
+});
+
+export default app;
