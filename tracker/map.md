@@ -21,12 +21,14 @@ Formidable Products — a lean project board for the Formidable Founders group �
 - [Scope: lean board](tickets/00-decisions.md) — profiles, listings, filters, "I'm interested" flow; nothing more in v1.
 - [Access: gated](tickets/00-decisions.md) — open sign-in, content only for approved members; admin approval; Sites sharing "people you invite".
 - [Repo: local git + markdown tracker](tickets/00-decisions.md) — no GitHub yet.
+- [Sites compatibility & deploy](tickets/01-sites-compatibility-deploy.md) — live at https://formidable-products.upb-alexander.chatgpt.site (owner-only); Sites runs `npm run build` and deploys `dist/index.js` + `public/`; deploy via `codex exec --sandbox danger-full-access`.
 
 ## Not yet specified
 
 - Member onboarding polish — what info to ask at access-request time, whether to notify the admin (email? none in v1?).
 - Notifications/digest — do project owners learn about new interest other than by checking the site?
-- Whatever the real Sites deploy forces — artifact format, D1 migration workflow in production, header behavior; revisit after the deploy ticket resolves.
+- Rollout to the group — when/how to invite members (Sites UI sharing, owner action), verify the real `oai-authenticated-user-*` headers and D1 writes with a second real account, then approve members at `/admin`.
+- D1 production data care — Sites deploys don't run migrations; schema is self-bootstrapping today, but future schema changes need an idempotent-migration convention.
 
 ## Out of scope
 
