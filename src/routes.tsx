@@ -8,6 +8,7 @@ import { ProjectDetail, ProjectForm } from './pages/project';
 import { AdminPage, MembersPage, Pending, ProfileForm, Landing } from './pages/people';
 import { SignInPage, SignOutPage } from './pages/auth';
 import { externalHttpUrl, getSitePreview } from './site-preview';
+import { avatarFromForm } from './avatar';
 
 const app = new Hono<Env>();
 const DATA_IMAGE_URL = /^data:image\/(?:avif|gif|jpeg|png|svg\+xml|webp);base64,[a-z0-9+/]+={0,2}$/i;
@@ -176,11 +177,12 @@ app.post('/me', async (c) => {
   if (!member) return c.redirect('/sign-in');
   const form = await c.req.formData();
   const text = (k: string) => String(form.get(k) ?? '').trim();
-  await query('UPDATE members SET name=$1, headline=$2, skills=$3, contact_url=$4 WHERE email=$5', [
+  await query('UPDATE members SET name=$1, headline=$2, skills=$3, contact_url=$4, avatar_url=$5 WHERE email=$6', [
     text('name') || member.name,
     text('headline'),
     text('skills'),
     text('contact_url'),
+    avatarFromForm(text('avatar_url'), member.avatar_url),
     member.email,
   ]);
   return c.redirect('/me?toast=profile-saved');

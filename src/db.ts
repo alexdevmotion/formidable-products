@@ -27,6 +27,7 @@ export type Member = {
   headline: string;
   skills: string;
   contact_url: string;
+  avatar_url: string;
   approved: number;
   is_admin: number;
   created_at: string;
@@ -49,6 +50,7 @@ export type Project = {
   status: 'open' | 'matched' | 'launched';
   created_at: string;
   owner_name?: string;
+  owner_avatar_url?: string;
   interest_count?: number;
 };
 
@@ -59,6 +61,7 @@ export type Interest = {
   note: string;
   created_at: string;
   member_name?: string;
+  member_avatar_url?: string;
   contact_url?: string;
 };
 
@@ -97,7 +100,7 @@ export async function listProjects(f: BoardFilters): Promise<Project[]> {
     where.push(`(p.title ILIKE ${p} OR p.pitch ILIKE ${p} OR p.stack ILIKE ${p})`);
   }
   return query<Project>(
-    `SELECT p.*, m.name AS owner_name,
+    `SELECT p.*, m.name AS owner_name, m.avatar_url AS owner_avatar_url,
        (SELECT COUNT(*)::int FROM interests i WHERE i.project_id = p.id) AS interest_count
      FROM projects p JOIN members m ON m.email = p.owner_email
      ${where.length ? 'WHERE ' + where.join(' AND ') : ''}
@@ -109,14 +112,14 @@ export async function listProjects(f: BoardFilters): Promise<Project[]> {
 export async function getProject(id: number): Promise<Project | null> {
   if (!Number.isInteger(id)) return null;
   return queryOne<Project>(
-    'SELECT p.*, m.name AS owner_name FROM projects p JOIN members m ON m.email = p.owner_email WHERE p.id = $1',
+    'SELECT p.*, m.name AS owner_name, m.avatar_url AS owner_avatar_url FROM projects p JOIN members m ON m.email = p.owner_email WHERE p.id = $1',
     [id]
   );
 }
 
 export async function listInterests(projectId: number): Promise<Interest[]> {
   return query<Interest>(
-    `SELECT i.*, m.name AS member_name, m.contact_url
+    `SELECT i.*, m.name AS member_name, m.avatar_url AS member_avatar_url, m.contact_url
      FROM interests i JOIN members m ON m.email = i.member_email
      WHERE i.project_id = $1 ORDER BY i.created_at DESC`,
     [projectId]
