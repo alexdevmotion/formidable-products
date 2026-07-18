@@ -41,6 +41,8 @@ export type Project = {
   progress_pct: number;
   stack: string;
   demo_url: string;
+  image_url: string;
+  favicon_url: string;
   missing_roles: string;
   compensation: string;
   timeline: string;
@@ -62,6 +64,7 @@ export type Interest = {
 
 export const COMPENSATION_OPTIONS = ['fixed', 'hourly', 'rev-share', 'equity', 'negotiable'] as const;
 export const STATUS_OPTIONS = ['open', 'matched', 'launched'] as const;
+export const TIMELINE_OPTIONS = ['Less than 1 week', '1 week', '2 weeks', '1 month', '6 weeks', '2 months', '3 months', '6 months', '9 months', '1 year', 'More than 1 year'] as const;
 
 export function csv(value: string): string[] {
   return value

@@ -1,5 +1,6 @@
 import { Badges, Runway } from './layout';
 import { COMPENSATION_OPTIONS, STATUS_OPTIONS, csv, type BoardFilters, type Member, type Project } from '../db';
+import { ProjectMedia } from './project';
 
 function FilterSelect(props: { name: string; label: string; placeholder: string; options: readonly string[]; value?: string }) {
   return (
@@ -83,6 +84,7 @@ export function Board(props: { projects: Project[]; filters: BoardFilters; roles
         <div class="grid">
           {projects.map((p) => (
             <a class={`card status-${p.status}`} href={`/projects/${p.id}`}>
+              <ProjectMedia project={p} />
               <div class="card-top">
                 <span class="card-status">{p.status}</span>
                 <span class="card-owner">{p.owner_name}</span>

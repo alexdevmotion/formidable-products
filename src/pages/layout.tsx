@@ -207,6 +207,134 @@ const UI_SCRIPT = `
     if (!event.target.closest('[data-select]')) closers.forEach((fn) => fn());
   });
   document.querySelectorAll('[data-filterbar]').forEach((bar) => bar.classList.add('enhanced'));
+
+  document.querySelectorAll('[data-project-media]').forEach((form) => {
+    const siteInput = form.querySelector('input[name="demo_url"]');
+    const imageInput = form.querySelector('[data-project-image-url]');
+    const faviconInput = form.querySelector('[data-project-favicon-url]');
+    const uploadInput = form.querySelector('[data-project-image-upload]');
+    const preview = form.querySelector('[data-project-image-preview]');
+    const favicon = form.querySelector('[data-project-favicon-preview]');
+    const status = form.querySelector('[data-project-media-status]');
+    const refresh = form.querySelector('[data-project-media-refresh]');
+    if (!siteInput || !imageInput || !faviconInput || !uploadInput || !preview || !favicon || !status || !refresh) return;
+    let imageWasChanged = Boolean(imageInput.value);
+    const setImage = (value) => { imageInput.value = value; preview.src = value; };
+    const setFavicon = (value) => { faviconInput.value = value; favicon.src = value; };
+    const useSitePreview = async (force) => {
+      const url = siteInput.value.trim();
+      if (!url || (imageWasChanged && !force)) return;
+      status.textContent = 'Finding site preview…';
+      refresh.disabled = true;
+      try {
+        const response = await fetch('/site-preview?url=' + encodeURIComponent(url));
+        const media = await response.json();
+        if (!response.ok || (!media.imageUrl && !media.faviconUrl)) throw new Error('No preview');
+        if (media.imageUrl) setImage(media.imageUrl);
+        setFavicon(media.faviconUrl || '');
+        imageWasChanged = false;
+        status.textContent = 'Using the site’s preview.';
+      } catch {
+        status.textContent = 'No site preview found. Add an image link or upload one.';
+      } finally {
+        refresh.disabled = false;
+      }
+    };
+    imageInput.addEventListener('input', () => { imageWasChanged = true; preview.src = imageInput.value; });
+    siteInput.addEventListener('change', () => useSitePreview(false));
+    refresh.addEventListener('click', () => useSitePreview(true));
+    uploadInput.addEventListener('change', () => {
+      const file = uploadInput.files?.[0];
+      if (!file) return;
+      if (!file.type.startsWith('image/') || file.size > 1_000_000) {
+        status.textContent = 'Choose an image smaller than 1 MB.';
+        uploadInput.value = '';
+        return;
+      }
+      const reader = new FileReader();
+      reader.addEventListener('load', () => {
+        if (typeof reader.result !== 'string') return;
+        setImage(reader.result);
+        imageWasChanged = true;
+        status.textContent = 'Using your uploaded image.';
+      });
+      reader.readAsDataURL(file);
+    });
+  });
+
+  document.querySelectorAll('[data-chip-input]').forEach((field) => {
+    const valueInput = field.querySelector('[data-chip-value]');
+    const list = field.querySelector('[data-chip-list]');
+    if (!valueInput || !list) return;
+    const values = valueInput.value.split(',').map((value) => value.trim()).filter(Boolean);
+    valueInput.type = 'hidden';
+    const entry = document.createElement('input');
+    entry.className = 'chip-entry';
+    entry.type = 'text';
+    entry.placeholder = valueInput.placeholder;
+    entry.setAttribute('aria-labelledby', valueInput.getAttribute('aria-labelledby') || '');
+    const sync = () => {
+      valueInput.value = values.join(',');
+      field.classList.toggle('is-empty', values.length === 0);
+      list.replaceChildren(...values.map((value) => {
+        const chip = document.createElement('span');
+        chip.className = 'chip';
+        const text = document.createElement('span');
+        text.className = 'chip-text';
+        text.textContent = value;
+        chip.append(text);
+        const remove = document.createElement('button');
+        remove.className = 'chip-remove';
+        remove.type = 'button';
+        remove.setAttribute('aria-label', 'Remove ' + value);
+        remove.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m7 7 10 10M17 7 7 17"/></svg>';
+        remove.addEventListener('pointerdown', (event) => event.preventDefault());
+        remove.addEventListener('click', () => {
+          values.splice(values.indexOf(value), 1);
+          sync();
+          entry.focus();
+        });
+        chip.append(remove);
+        return chip;
+      }));
+    };
+    const add = (raw) => {
+      const additions = raw.split(',').map((value) => value.trim()).filter(Boolean);
+      if (!additions.length) return;
+      additions.forEach((value) => {
+        if (!values.some((item) => item.toLowerCase() === value.toLowerCase())) values.push(value);
+      });
+      entry.value = '';
+      sync();
+    };
+    entry.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ',') {
+        event.preventDefault();
+        add(entry.value);
+      } else if (event.key === 'Backspace' && !entry.value && values.length) {
+        values.pop();
+        sync();
+      }
+    });
+    entry.addEventListener('blur', () => add(entry.value));
+    field.querySelector('.chip-input')?.append(entry);
+    field.classList.add('enhanced');
+    sync();
+  });
+
+  document.querySelectorAll('[data-timeline-slider]').forEach((field) => {
+    const range = field.querySelector('[data-timeline-range]');
+    const output = field.querySelector('[data-timeline-output]');
+    const labels = JSON.parse(field.getAttribute('data-timeline-labels') || '[]');
+    if (!(range instanceof HTMLInputElement) || !(output instanceof HTMLOutputElement) || !Array.isArray(labels)) return;
+    const sync = () => {
+      const label = labels[Number(range.value)] || '';
+      output.value = label;
+      range.setAttribute('aria-valuetext', label);
+    };
+    range.addEventListener('input', sync);
+    sync();
+  });
 `;
 
 export function Layout(props: { title?: string; member: Member | null; publishableKey?: string; children: Child }) {

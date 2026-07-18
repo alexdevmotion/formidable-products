@@ -68,6 +68,18 @@ The FF monogram uses two offset, open F forms: an ivory F for the founder and an
 - **Spacing**: 12px horizontal control padding, 40px minimum target height.
 - **Accessibility**: visible focus ring and labels on every input.
 
+### Compensation toggle group
+
+- **Structure**: a fieldset of native checkboxes rendered as a shadcn-style multi-select toggle group; each option shows a compact checked indicator.
+- **States**: resting, hover, selected (amber-tinted), and keyboard focus.
+- **Accessibility**: native checkbox semantics and form values are retained; the visual toggle receives the checkbox focus ring and meets the 40px touch-target minimum.
+
+### Launch timeline slider
+
+- **Structure**: a stepped native range input with a live label and endpoint labels, mapping a short practical runway to a longer-term horizon.
+- **States**: default, hover, keyboard focus, and each named timeline step.
+- **Accessibility**: the slider exposes its current readable label through `aria-valuetext`; the submitted index is mapped to that same label server-side.
+
 ### Sheet
 
 - **Structure**: native `dialog`, close control, header, scrollable body, action footer.

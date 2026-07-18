@@ -20,12 +20,17 @@ CREATE TABLE IF NOT EXISTS projects (
   progress_pct INTEGER NOT NULL DEFAULT 80,
   stack TEXT NOT NULL DEFAULT '',
   demo_url TEXT NOT NULL DEFAULT '',
+  image_url TEXT NOT NULL DEFAULT '',
+  favicon_url TEXT NOT NULL DEFAULT '',
   missing_roles TEXT NOT NULL DEFAULT '',
   compensation TEXT NOT NULL DEFAULT '',
   timeline TEXT NOT NULL DEFAULT '',
   status TEXT NOT NULL DEFAULT 'open',
   created_at TEXT NOT NULL DEFAULT (now()::text)
 );
+
+ALTER TABLE projects ADD COLUMN IF NOT EXISTS image_url TEXT NOT NULL DEFAULT '';
+ALTER TABLE projects ADD COLUMN IF NOT EXISTS favicon_url TEXT NOT NULL DEFAULT '';
 
 CREATE TABLE IF NOT EXISTS interests (
   project_id INTEGER NOT NULL REFERENCES projects(id),
