@@ -21,6 +21,7 @@ test('Given a project URL, when an owner posts a project, then its site preview 
   assert.match(layout, /setTimeout\(\(\) => useSitePreview\(false\), 450\)/);
   assert.match(layout, /request !== previewRequest \|\| url !== siteInput\.value\.trim\(\)/);
   assert.match(sitePreview, /og:image/);
+  assert.match(sitePreview, /MAX_PREVIEW_BYTES = 2_000_000/);
   assert.doesNotMatch(sitePreview, /User-Agent/);
 });
 
