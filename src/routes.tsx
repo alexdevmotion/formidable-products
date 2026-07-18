@@ -1,14 +1,16 @@
 import { Hono } from 'hono';
 import type { Context } from 'hono';
 import { clerkGate, withMember, requireApproved, requireAdmin, type Env } from './auth';
-import { csv, getProject, listInterests, listProjects, query, queryOne, type Member, type Project } from './db';
+import { TIMELINE_OPTIONS, csv, getProject, listInterests, listProjects, query, queryOne, type Member, type Project } from './db';
 import { Layout } from './pages/layout';
 import { Board } from './pages/board';
 import { ProjectDetail, ProjectForm } from './pages/project';
 import { AdminPage, MembersPage, Pending, ProfileForm, Landing } from './pages/people';
 import { SignInPage, SignOutPage } from './pages/auth';
+import { externalHttpUrl, getSitePreview } from './site-preview';
 
 const app = new Hono<Env>();
+const DATA_IMAGE_URL = /^data:image\/(?:avif|gif|jpeg|png|svg\+xml|webp);base64,[a-z0-9+/]+={0,2}$/i;
 
 app.use('*', clerkGate);
 app.use('*', withMember);
@@ -62,6 +64,8 @@ app.get('/board', async (c) => {
 
 function projectFromForm(form: FormData): Omit<Project, 'id' | 'owner_email' | 'status' | 'created_at'> {
   const text = (k: string) => String(form.get(k) ?? '').trim();
+  const imageUrl = text('image_url');
+  const faviconUrl = text('favicon_url');
   return {
     title: text('title'),
     pitch: text('pitch'),
@@ -69,22 +73,41 @@ function projectFromForm(form: FormData): Omit<Project, 'id' | 'owner_email' | '
     progress_pct: Math.max(50, Math.min(99, Number(text('progress_pct')) || 85)),
     stack: text('stack'),
     demo_url: text('demo_url'),
+    image_url: DATA_IMAGE_URL.test(imageUrl) && imageUrl.length <= 1_400_000 ? imageUrl : externalHttpUrl(imageUrl)?.toString() ?? '',
+    favicon_url: externalHttpUrl(faviconUrl)?.toString() ?? '',
     missing_roles: text('missing_roles'),
     compensation: form.getAll('compensation').map(String).join(','),
-    timeline: text('timeline'),
+    timeline: timelineFromForm(text('timeline')),
   };
 }
+
+function timelineFromForm(value: string): string {
+  if (!/^\d+$/.test(value)) return value;
+  return TIMELINE_OPTIONS.at(Number(value)) ?? '';
+}
+
+async function withSiteMedia(project: Omit<Project, 'id' | 'owner_email' | 'status' | 'created_at'>): Promise<Omit<Project, 'id' | 'owner_email' | 'status' | 'created_at'>> {
+  if (!project.demo_url || (project.image_url && project.favicon_url)) return project;
+  const preview = await getSitePreview(project.demo_url);
+  return {
+    ...project,
+    image_url: project.image_url || preview.imageUrl,
+    favicon_url: project.favicon_url || preview.faviconUrl,
+  };
+}
+
+app.get('/site-preview', requireApproved, async (c) => c.json(await getSitePreview(c.req.query('url') ?? '')));
 
 app.get('/projects/new', requireApproved, (c) => page(c, 'Post a project', <ProjectForm action="/projects/new" />));
 
 app.post('/projects/new', requireApproved, async (c) => {
   const member = c.get('member') as Member;
-  const p = projectFromForm(await c.req.formData());
+  const p = await withSiteMedia(projectFromForm(await c.req.formData()));
   if (!p.title || !p.pitch) return c.redirect('/projects/new');
   const row = await queryOne<{ id: number }>(
-    `INSERT INTO projects (owner_email, title, pitch, description, progress_pct, stack, demo_url, missing_roles, compensation, timeline)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING id`,
-    [member.email, p.title, p.pitch, p.description, p.progress_pct, p.stack, p.demo_url, p.missing_roles, p.compensation, p.timeline]
+    `INSERT INTO projects (owner_email, title, pitch, description, progress_pct, stack, demo_url, image_url, favicon_url, missing_roles, compensation, timeline)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12) RETURNING id`,
+    [member.email, p.title, p.pitch, p.description, p.progress_pct, p.stack, p.demo_url, p.image_url, p.favicon_url, p.missing_roles, p.compensation, p.timeline]
   );
   return c.redirect(`/projects/${row!.id}?toast=project-published`);
 });
@@ -108,11 +131,11 @@ app.post('/projects/:id/edit', requireApproved, async (c) => {
   const project = await getProject(Number(c.req.param('id')));
   const member = c.get('member') as Member;
   if (!project || (project.owner_email !== member.email && !member.is_admin)) return c.redirect('/');
-  const p = projectFromForm(await c.req.formData());
+  const p = await withSiteMedia(projectFromForm(await c.req.formData()));
   if (!p.title || !p.pitch) return c.redirect(`/projects/${project.id}/edit`);
   await query(
-    `UPDATE projects SET title=$1, pitch=$2, description=$3, progress_pct=$4, stack=$5, demo_url=$6, missing_roles=$7, compensation=$8, timeline=$9 WHERE id=$10`,
-    [p.title, p.pitch, p.description, p.progress_pct, p.stack, p.demo_url, p.missing_roles, p.compensation, p.timeline, project.id]
+    `UPDATE projects SET title=$1, pitch=$2, description=$3, progress_pct=$4, stack=$5, demo_url=$6, image_url=$7, favicon_url=$8, missing_roles=$9, compensation=$10, timeline=$11 WHERE id=$12`,
+    [p.title, p.pitch, p.description, p.progress_pct, p.stack, p.demo_url, p.image_url, p.favicon_url, p.missing_roles, p.compensation, p.timeline, project.id]
   );
   return c.redirect(`/projects/${project.id}?toast=project-updated`);
 });
