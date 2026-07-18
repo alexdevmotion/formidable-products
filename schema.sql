@@ -6,6 +6,7 @@ CREATE TABLE IF NOT EXISTS members (
   headline TEXT NOT NULL DEFAULT '',
   skills TEXT NOT NULL DEFAULT '',
   contact_url TEXT NOT NULL DEFAULT '',
+  avatar_url TEXT NOT NULL DEFAULT '',
   approved INTEGER NOT NULL DEFAULT 0,
   is_admin INTEGER NOT NULL DEFAULT 0,
   created_at TEXT NOT NULL DEFAULT (now()::text)
@@ -28,6 +29,8 @@ CREATE TABLE IF NOT EXISTS projects (
   status TEXT NOT NULL DEFAULT 'open',
   created_at TEXT NOT NULL DEFAULT (now()::text)
 );
+
+ALTER TABLE members ADD COLUMN IF NOT EXISTS avatar_url TEXT NOT NULL DEFAULT '';
 
 ALTER TABLE projects ADD COLUMN IF NOT EXISTS image_url TEXT NOT NULL DEFAULT '';
 ALTER TABLE projects ADD COLUMN IF NOT EXISTS favicon_url TEXT NOT NULL DEFAULT '';

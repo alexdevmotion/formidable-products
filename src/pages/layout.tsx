@@ -1,5 +1,6 @@
 import type { Child } from 'hono/jsx';
 import type { Member } from '../db';
+import { avatarInitials, avatarSrc, type AvatarMember } from '../avatar';
 
 const SITE_URL = 'https://formidableproducts.vercel.app';
 const SITE_DESCRIPTION = 'Projects close to launch need the right people.';
@@ -44,7 +45,8 @@ function NavLinks(props: { member: Member | null; mobile?: boolean }) {
       </a>
       {props.member ? (
         <>
-          <a data-nav-path="/me" href="/me">
+          <a class="nav-profile" data-nav-path="/me" href="/me">
+            <Avatar member={props.member} size={24} />
             My profile
           </a>
           {props.member.is_admin ? (
@@ -277,6 +279,182 @@ const UI_SCRIPT = `
     });
   });
 
+  // Crop an uploaded avatar in place: drag to reposition, scroll or slide to zoom.
+  // The square canvas is the crop window; committing re-renders it at 256px.
+  document.querySelectorAll('[data-avatar-picker]').forEach((picker) => {
+    const canvas = picker.querySelector('[data-avatar-canvas]');
+    const zoom = picker.querySelector('[data-avatar-zoom]');
+    const zoomField = picker.querySelector('[data-avatar-zoom-field]');
+    const fileInput = picker.querySelector('[data-avatar-file]');
+    const reset = picker.querySelector('[data-avatar-reset]');
+    const status = picker.querySelector('[data-avatar-status]');
+    const value = picker.querySelector('[data-avatar-value]');
+    const fallbackImage = picker.querySelector('.avatar-img');
+    if (!canvas || !zoom || !zoomField || !fileInput || !reset || !status || !value) return;
+
+    const OUTPUT = 256;
+    const MAX_SOURCE_BYTES = 12_000_000;
+    const context = canvas.getContext('2d');
+    let image = null;
+    let side = 0;
+    let minScale = 1;
+    let scale = 1;
+    let x = 0;
+    let y = 0;
+
+    reset.hidden = !value.value;
+    picker.classList.add('enhanced');
+
+    const clampOffsets = () => {
+      x = Math.min(0, Math.max(side - image.width * scale, x));
+      y = Math.min(0, Math.max(side - image.height * scale, y));
+    };
+    const draw = () => {
+      if (!image) return;
+      const ratio = window.devicePixelRatio || 1;
+      context.setTransform(ratio, 0, 0, ratio, 0, 0);
+      context.clearRect(0, 0, side, side);
+      context.drawImage(image, x, y, image.width * scale, image.height * scale);
+    };
+    const commit = () => {
+      if (!image) return;
+      const output = document.createElement('canvas');
+      output.width = OUTPUT;
+      output.height = OUTPUT;
+      const ratio = OUTPUT / side;
+      output.getContext('2d').drawImage(image, x * ratio, y * ratio, image.width * scale * ratio, image.height * scale * ratio);
+      value.value = output.toDataURL('image/jpeg', 0.85);
+    };
+    // Zoom about a fixed point so the pixel under the cursor (or the centre, for
+    // the slider) stays put instead of the image sliding out from under it.
+    const zoomTo = (nextScale, focusX, focusY) => {
+      const next = Math.max(minScale, Math.min(minScale * 3, nextScale));
+      x = focusX - (focusX - x) * (next / scale);
+      y = focusY - (focusY - y) * (next / scale);
+      scale = next;
+      clampOffsets();
+      draw();
+    };
+    const readImage = async (file) => {
+      if (window.createImageBitmap) {
+        try {
+          return await createImageBitmap(file, { imageOrientation: 'from-image' });
+        } catch {}
+      }
+      const url = URL.createObjectURL(file);
+      try {
+        const element = new Image();
+        element.src = url;
+        await element.decode();
+        return element;
+      } finally {
+        URL.revokeObjectURL(url);
+      }
+    };
+    const stopCropping = () => {
+      image = null;
+      canvas.hidden = true;
+      zoomField.hidden = true;
+      picker.classList.remove('is-cropping');
+      fileInput.value = '';
+    };
+
+    fileInput.addEventListener('change', async () => {
+      const file = fileInput.files?.[0];
+      if (!file) return;
+      if (!file.type.startsWith('image/')) {
+        status.textContent = 'That file is not an image. Pick a JPG, PNG, or WebP.';
+        fileInput.value = '';
+        return;
+      }
+      if (file.size > MAX_SOURCE_BYTES) {
+        status.textContent = 'That photo is over 12 MB. Pick a smaller one.';
+        fileInput.value = '';
+        return;
+      }
+      status.textContent = 'Opening your photo…';
+      try {
+        image = await readImage(file);
+      } catch {
+        status.textContent = 'We could not read that image. Try a different file.';
+        fileInput.value = '';
+        return;
+      }
+      const ratio = window.devicePixelRatio || 1;
+      side = canvas.clientWidth || canvas.offsetWidth || 148;
+      canvas.width = Math.round(side * ratio);
+      canvas.height = Math.round(side * ratio);
+      minScale = Math.max(side / image.width, side / image.height);
+      scale = minScale;
+      x = (side - image.width * scale) / 2;
+      y = (side - image.height * scale) / 2;
+      zoom.value = '100';
+      canvas.hidden = false;
+      zoomField.hidden = false;
+      reset.hidden = false;
+      picker.classList.add('is-cropping');
+      draw();
+      commit();
+      status.textContent = 'Drag to reposition, then zoom to fit.';
+    });
+
+    zoom.addEventListener('input', () => {
+      if (!image) return;
+      zoomTo(minScale * (Number(zoom.value) / 100), side / 2, side / 2);
+    });
+    zoom.addEventListener('change', commit);
+
+    canvas.addEventListener('pointerdown', (event) => {
+      if (!image) return;
+      canvas.setPointerCapture(event.pointerId);
+      canvas.dataset.dragging = 'true';
+      let lastX = event.clientX;
+      let lastY = event.clientY;
+      const move = (moveEvent) => {
+        x += moveEvent.clientX - lastX;
+        y += moveEvent.clientY - lastY;
+        lastX = moveEvent.clientX;
+        lastY = moveEvent.clientY;
+        clampOffsets();
+        draw();
+      };
+      const end = () => {
+        canvas.removeEventListener('pointermove', move);
+        canvas.removeEventListener('pointerup', end);
+        canvas.removeEventListener('pointercancel', end);
+        delete canvas.dataset.dragging;
+        commit();
+      };
+      canvas.addEventListener('pointermove', move);
+      canvas.addEventListener('pointerup', end);
+      canvas.addEventListener('pointercancel', end);
+    });
+
+    canvas.addEventListener('wheel', (event) => {
+      if (!image) return;
+      event.preventDefault();
+      const bounds = canvas.getBoundingClientRect();
+      zoomTo(scale * (event.deltaY < 0 ? 1.08 : 1 / 1.08), event.clientX - bounds.left, event.clientY - bounds.top);
+      zoom.value = String(Math.round((scale / minScale) * 100));
+      commit();
+    }, { passive: false });
+
+    reset.addEventListener('click', () => {
+      stopCropping();
+      value.value = '';
+      reset.hidden = true;
+      if (fallbackImage) {
+        fallbackImage.hidden = false;
+        fallbackImage.src = picker.dataset.avatarFallback || '';
+      }
+      status.textContent = 'Using your Gravatar.';
+    });
+
+    // Belt and braces: a crop always reaches the server, even if the last
+    // pointer event was missed.
+    picker.closest('form')?.addEventListener('submit', commit);
+  });
+
   document.querySelectorAll('[data-chip-input]').forEach((field) => {
     const valueInput = field.querySelector('[data-chip-value]');
     const list = field.querySelector('[data-chip-list]');
@@ -474,6 +652,28 @@ export function Runway(props: { pct: number; fromPct?: number }) {
         <span class={isProgressing ? 'runway-pct-end' : undefined}>{pct}%</span>
       </span>
     </div>
+  );
+}
+
+// Three layers, resolved without a server round-trip: an uploaded crop wins;
+// otherwise Gravatar; and when Gravatar 404s the image hides itself, revealing
+// the initials tile underneath.
+export function Avatar(props: { member: AvatarMember; size?: number; label?: string; class?: string }) {
+  const size = props.size ?? 40;
+  return (
+    <span class={props.class ? `avatar ${props.class}` : 'avatar'} style={`--avatar-size:${size / 16}rem`}>
+      <span aria-hidden="true" class="avatar-initials">
+        {avatarInitials(props.member)}
+      </span>
+      <img
+        alt={props.label ?? ''}
+        class="avatar-img"
+        decoding="async"
+        loading="lazy"
+        onerror="this.hidden = true"
+        src={avatarSrc(props.member, size * 2)}
+      />
+    </span>
   );
 }
 

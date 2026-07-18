@@ -1,4 +1,4 @@
-import { Badges, Runway } from './layout';
+import { Avatar, Badges, Runway } from './layout';
 import { COMPENSATION_OPTIONS, STATUS_OPTIONS, TIMELINE_OPTIONS, csv, type Interest, type Member, type Project } from '../db';
 
 const COMPENSATION_LABELS = {
@@ -47,6 +47,10 @@ export function ProjectDetail(props: { project: Project; interests: Interest[]; 
           <h1>{p.title}</h1>
           <p class="lede">{p.pitch}</p>
           <p class="detail-meta">
+            <Avatar
+              member={{ name: p.owner_name ?? '', email: p.owner_email, avatar_url: p.owner_avatar_url ?? '' }}
+              size={28}
+            />
             by {p.owner_name} · posted {p.created_at.slice(0, 10)}
             {p.timeline ? ` · target: ${p.timeline}` : ''}
           </p>
@@ -141,6 +145,10 @@ export function ProjectDetail(props: { project: Project; interests: Interest[]; 
         <ul class="interest-list">
           {interests.map((i) => (
             <li>
+              <Avatar
+                member={{ name: i.member_name ?? '', email: i.member_email, avatar_url: i.member_avatar_url ?? '' }}
+                size={36}
+              />
               <strong>{i.member_name}</strong>
               {i.role ? <span class="badge badge-role">{i.role}</span> : null}
               {i.note ? <p>{i.note}</p> : null}

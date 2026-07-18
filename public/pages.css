@@ -116,3 +116,46 @@ body:has(.auth-hero) .footer { display: none; }
 
 @media (max-width: 56rem) { .landing { grid-template-columns: minmax(0, 1fr) minmax(16rem, 0.8fr); gap: var(--space-6); } }
 @media (max-width: 44rem) { .board-head-row, .detail-head { align-items: stretch; flex-direction: column; } .board-actions { justify-content: start; } .search-summary { flex-direction: column; gap: var(--space-1); } .card-foot { align-items: start; flex-wrap: wrap; } .card-interest { flex-basis: 100%; } .detail-facts { grid-template-columns: 1fr; gap: var(--space-2); } .detail-facts dd { margin-bottom: var(--space-3); } .member-row { align-items: start; flex-direction: column; } .landing { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); } .landing-visual { width: min(100%, 34rem); aspect-ratio: 16 / 9; } body:has(.landing) { display: block; } body:has(.landing) .main { display: block; min-height: auto; } }
+
+/* Avatar picker: the preview itself is the crop surface. Drag to reposition,
+   scroll or slide to zoom. */
+.avatar-picker { display: grid !important; gap: var(--space-4); }
+.avatar-stage { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-6); }
+.avatar-frame {
+  position: relative;
+  flex: none;
+  width: 9.25rem;
+  height: 9.25rem;
+  border-radius: 50%;
+  transition: box-shadow 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.avatar-frame .avatar-preview { width: 100%; height: 100%; }
+.avatar-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: none;
+}
+.avatar-canvas[data-dragging] { cursor: grabbing; }
+.avatar-canvas[hidden] { display: none; }
+.is-cropping .avatar-frame { box-shadow: 0 0 0 1px var(--primary-border), var(--glow-primary); }
+.avatar-controls { display: grid; flex: 1 1 16rem; gap: var(--space-3); min-width: 0; }
+.avatar-controls .form-help { margin: 0; }
+.avatar-controls .form-help a { color: var(--primary-text); text-decoration: underline; text-underline-offset: 0.2em; }
+.avatar-zoom { display: grid !important; gap: var(--space-1) !important; max-width: 16rem; color: var(--muted-foreground) !important; font-size: 0.8rem !important; }
+.avatar-zoom[hidden] { display: none !important; }
+.avatar-actions { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-3); }
+.avatar-choose { display: inline-flex !important; gap: 0 !important; cursor: pointer; }
+.avatar-choose input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.avatar-choose:focus-within { border-color: var(--primary-border); box-shadow: 0 0 0 3px var(--ring); }
+.avatar-status:empty { display: none; }
+
+/* Avatars in lists sit ahead of the name and warm to amber on row hover. */
+.member-row > div { flex: 1 1 auto; }
+.member-row:hover > .avatar, .interest-list li:hover > .avatar { box-shadow: inset 0 0 0 1px var(--primary-border); }
+/* The avatar and name read as one unit; everything else is pushed to the end. */
+.interest-list li > .avatar + strong { flex: 1 1 auto; margin-inline-start: calc(var(--space-4) * -1 + var(--space-3)); }
+.detail-meta { display: flex; align-items: center; gap: var(--space-2); }
