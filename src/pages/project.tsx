@@ -1,4 +1,4 @@
-import { Avatar, Badges, Runway } from './layout';
+import { Avatar, Badges, ChipInput, Runway } from './layout';
 import { COMPENSATION_OPTIONS, STATUS_OPTIONS, TIMELINE_OPTIONS, csv, type Interest, type Member, type Project } from '../db';
 
 const COMPENSATION_LABELS = {
@@ -18,19 +18,6 @@ export function ProjectMedia(props: { project: Project }) {
     <div class="project-media">
       {imageUrl ? <img alt={`Preview of ${title}`} class="project-cover" decoding="async" onerror="this.remove()" src={imageUrl} /> : null}
       {faviconUrl ? <img alt="" aria-hidden="true" class="project-favicon" decoding="async" onerror="this.remove()" src={faviconUrl} /> : null}
-    </div>
-  );
-}
-
-function ChipInput(props: { label: string; name: 'stack' | 'missing_roles'; value: string; placeholder: string }) {
-  const labelId = `${props.name}-chip-label`;
-  return (
-    <div class="chip-field" data-chip-input>
-      <span class="chip-label" id={labelId}>{props.label}</span>
-      <div aria-labelledby={labelId} class="chip-input" role="group">
-        <span class="chip-list" data-chip-list></span>
-        <input aria-labelledby={labelId} data-chip-value name={props.name} value={props.value} placeholder={props.placeholder} />
-      </div>
     </div>
   );
 }

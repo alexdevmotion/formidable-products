@@ -1,4 +1,4 @@
-import { Avatar, Badges, Runway } from './layout';
+import { Avatar, Badges, ChipInput, Runway } from './layout';
 import { csv, type Member } from '../db';
 import { gravatarUrl } from '../avatar';
 
@@ -46,10 +46,7 @@ export function ProfileForm(props: { member: Member }) {
         Headline
         <input name="headline" value={m.headline} placeholder="e.g. Full-stack dev, ex-fintech" />
       </label>
-      <label>
-        Skills (comma-separated)
-        <input name="skills" value={m.skills} placeholder="react, growth, sales, design" />
-      </label>
+      <ChipInput label="Skills" name="skills" value={m.skills} placeholder="Add a skill" />
       <label>
         Contact link
         <input name="contact_url" value={m.contact_url} placeholder="WhatsApp / LinkedIn / mailto: link" />

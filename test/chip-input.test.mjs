@@ -9,10 +9,16 @@ test('Given a project form, when tags are entered for stack or missing roles, th
     readFile(new URL('../public/components.css', import.meta.url), 'utf8'),
   ]);
 
-  assert.match(projectPage, /data-chip-input/);
-  assert.match(projectPage, /name="stack"/);
-  assert.match(projectPage, /name="missing_roles"/);
+  assert.match(projectPage, /<ChipInput[^>]*name="stack"/);
+  assert.match(projectPage, /<ChipInput[^>]*name="missing_roles"/);
   assert.match(layout, /data-chip-input/);
   assert.match(components, /\.chip-input/);
   assert.match(components, /\.chip-remove/);
+});
+
+test('Given the profile form, when skills are entered, then the same chip control owns the comma-separated field', async () => {
+  const peoplePage = await readFile(new URL('../src/pages/people.tsx', import.meta.url), 'utf8');
+
+  assert.match(peoplePage, /<ChipInput[^>]*name="skills"/);
+  assert.doesNotMatch(peoplePage, /comma-separated/);
 });

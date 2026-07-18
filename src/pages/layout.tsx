@@ -677,6 +677,19 @@ export function Avatar(props: { member: AvatarMember; size?: number; label?: str
   );
 }
 
+export function ChipInput(props: { label: string; name: string; value: string; placeholder: string }) {
+  const labelId = `${props.name}-chip-label`;
+  return (
+    <div class="chip-field" data-chip-input>
+      <span class="chip-label" id={labelId}>{props.label}</span>
+      <div aria-labelledby={labelId} class="chip-input" role="group">
+        <span class="chip-list" data-chip-list></span>
+        <input aria-labelledby={labelId} data-chip-value name={props.name} value={props.value} placeholder={props.placeholder} />
+      </div>
+    </div>
+  );
+}
+
 export function Badges(props: { items: string[]; kind: 'role' | 'comp' | 'stack' }) {
   return (
     <span class="badges">
