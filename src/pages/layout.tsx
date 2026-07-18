@@ -218,30 +218,45 @@ const UI_SCRIPT = `
     const status = form.querySelector('[data-project-media-status]');
     const refresh = form.querySelector('[data-project-media-refresh]');
     if (!siteInput || !imageInput || !faviconInput || !uploadInput || !preview || !favicon || !status || !refresh) return;
-    let imageWasChanged = Boolean(imageInput.value);
+    let imageWasChanged = false;
+    let previewTimer;
+    let previewRequest = 0;
     const setImage = (value) => { imageInput.value = value; preview.src = value; };
     const setFavicon = (value) => { faviconInput.value = value; favicon.src = value; };
     const useSitePreview = async (force) => {
       const url = siteInput.value.trim();
       if (!url || (imageWasChanged && !force)) return;
+      try {
+        const parsedUrl = new URL(url);
+        if (parsedUrl.protocol !== 'http:' && parsedUrl.protocol !== 'https:') return;
+      } catch {
+        return;
+      }
+      const request = ++previewRequest;
       status.textContent = 'Finding site preview…';
       refresh.disabled = true;
       try {
         const response = await fetch('/site-preview?url=' + encodeURIComponent(url));
         const media = await response.json();
         if (!response.ok || (!media.imageUrl && !media.faviconUrl)) throw new Error('No preview');
+        if (request !== previewRequest || url !== siteInput.value.trim()) return;
         if (media.imageUrl) setImage(media.imageUrl);
         setFavicon(media.faviconUrl || '');
         imageWasChanged = false;
         status.textContent = 'Using the site’s preview.';
       } catch {
-        status.textContent = 'No site preview found. Add an image link or upload one.';
+        if (request === previewRequest && url === siteInput.value.trim()) status.textContent = 'No site preview found. Add an image link or upload one.';
       } finally {
-        refresh.disabled = false;
+        if (request === previewRequest) refresh.disabled = false;
       }
     };
+    const scheduleSitePreview = () => {
+      window.clearTimeout(previewTimer);
+      previewTimer = window.setTimeout(() => useSitePreview(false), 450);
+    };
     imageInput.addEventListener('input', () => { imageWasChanged = true; preview.src = imageInput.value; });
-    siteInput.addEventListener('change', () => useSitePreview(false));
+    siteInput.addEventListener('input', scheduleSitePreview);
+    siteInput.addEventListener('change', scheduleSitePreview);
     refresh.addEventListener('click', () => useSitePreview(true));
     uploadInput.addEventListener('change', () => {
       const file = uploadInput.files?.[0];
