@@ -51,3 +51,10 @@ test('Given the landing page, when it renders, then the branded launch visual su
   assert.match(people, /class="landing-visual"/);
   assert.match(people, /src="\/formidable-products-og\.png"/);
 });
+
+test('Given a narrow landing page, when the visual exceeds the viewport, then the document remains scrollable', async () => {
+  const pagesCss = await readFile(new URL('../public/pages.css', import.meta.url), 'utf8');
+
+  assert.match(pagesCss, /@media \(max-width: 44rem\)[\s\S]*body:has\(\.landing\) \{ display: block; \}/);
+  assert.match(pagesCss, /body:has\(\.landing\) \.main \{ display: block; min-height: auto; \}/);
+});
