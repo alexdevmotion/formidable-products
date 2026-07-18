@@ -8,7 +8,7 @@ export type SitePreview = {
   readonly faviconUrl: string;
 };
 
-const MAX_PREVIEW_BYTES = 1_500_000;
+const MAX_PREVIEW_BYTES = 2_000_000;
 const REQUEST_TIMEOUT_MS = 6_000;
 const MAX_REDIRECTS = 3;
 
