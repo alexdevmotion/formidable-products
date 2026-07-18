@@ -57,15 +57,47 @@ function NavLinks(props: { member: Member | null; mobile?: boolean }) {
           </a>
         </>
       ) : (
-        <a class="btn btn-primary" href="/sign-in">
-          Sign in
-        </a>
+        <span class="nav-auth-links" data-auth-navigation="signed-out">
+          <a class="btn btn-primary" href="/sign-in">
+            Sign in
+          </a>
+        </span>
       )}
     </nav>
   );
 }
 
 const UI_SCRIPT = `
+  const syncAuthenticatedNavigation = () => {
+    document.querySelectorAll('[data-auth-navigation="signed-out"]').forEach((navigation) => {
+      const profile = document.createElement('a');
+      profile.dataset.navPath = '/me';
+      profile.href = '/me';
+      profile.textContent = 'My profile';
+      const signOut = document.createElement('a');
+      signOut.className = 'nav-quiet';
+      signOut.href = '/sign-out';
+      signOut.textContent = 'Sign out';
+      navigation.replaceChildren(profile, signOut);
+      navigation.dataset.authNavigation = 'signed-in';
+    });
+  };
+  window.clerkReady?.then((Clerk) => {
+    const revalidateNavigation = (sessionId) => {
+      if (!sessionId) return;
+      const revalidationKey = 'formidable-navigation-revalidated:' + sessionId;
+      if (sessionStorage.getItem(revalidationKey)) return;
+      sessionStorage.setItem(revalidationKey, 'true');
+      location.reload();
+    };
+    const sync = () => {
+      if (!Clerk.user) return;
+      const sessionId = document.querySelector('[data-auth-navigation="signed-out"]') ? Clerk.session?.id : undefined;
+      syncAuthenticatedNavigation();
+      revalidateNavigation(sessionId);
+    };
+    Clerk.addListener(sync);
+  });
   const messages = {
     'profile-saved': 'Profile saved.',
     'project-published': 'Project published to the board.',
