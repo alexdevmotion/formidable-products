@@ -250,8 +250,8 @@ export function ProjectForm(props: { project?: Project; action: string }) {
         <legend>Card image</legend>
         <p class="form-help">We’ll use the site’s link preview and favicon when you add a demo URL. Replace the image with a link or upload.</p>
         <div class="project-media-preview" data-project-media-preview>
-          <img alt="Project card preview" class="project-cover" data-project-image-preview onerror="this.remove()" src={p?.image_url ?? ''} />
-          <img alt="" aria-hidden="true" class="project-favicon" data-project-favicon-preview onerror="this.remove()" src={p?.favicon_url ?? ''} />
+          <img alt="Project card preview" class="project-cover" data-project-image-preview src={p?.image_url ?? ''} />
+          <img alt="" aria-hidden="true" class="project-favicon" data-project-favicon-preview src={p?.favicon_url ?? ''} />
         </div>
         <label>
           Image URL
