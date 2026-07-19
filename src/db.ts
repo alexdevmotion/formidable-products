@@ -48,6 +48,7 @@ export type Project = {
   compensation: string;
   timeline: string;
   status: 'open' | 'matched' | 'launched';
+  hidden: number;
   created_at: string;
   owner_name?: string;
   owner_avatar_url?: string;
@@ -79,7 +80,7 @@ export function csv(value: string): string[] {
 export type BoardFilters = { q?: string; role?: string; comp?: string; status?: string };
 
 export async function listProjects(f: BoardFilters): Promise<Project[]> {
-  const where: string[] = [];
+  const where: string[] = ['p.hidden = 0'];
   const params: string[] = [];
   const next = () => `$${params.length}`;
   if (f.status) {
