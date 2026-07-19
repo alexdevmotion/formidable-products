@@ -81,6 +81,16 @@ export function ProjectDetail(props: { project: Project; interests: Interest[]; 
                 Update status
               </button>
             </form>
+            <form method="post" action={`/projects/${p.id}/hide`}>
+              <button class="btn" type="submit">
+                {p.hidden ? 'Show on board' : 'Hide from board'}
+              </button>
+            </form>
+            <form method="post" action={`/projects/${p.id}/delete`} onsubmit="return confirm('Delete this project permanently?')">
+              <button class="btn btn-destructive" type="submit">
+                Delete project
+              </button>
+            </form>
           </div>
         </dialog>
       ) : null}

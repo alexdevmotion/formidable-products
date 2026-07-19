@@ -43,7 +43,7 @@ app.get('/pending', (c) => {
 app.get('/', async (c) => {
   const member = c.get('member');
   if (member) return c.redirect('/board');
-  const [{ n }] = await query<{ n: number }>('SELECT COUNT(*)::int AS n FROM projects');
+  const [{ n }] = await query<{ n: number }>('SELECT COUNT(*)::int AS n FROM projects WHERE hidden = 0');
   return page(c, undefined, <Landing projectCount={n} />);
 });
 
@@ -57,13 +57,13 @@ app.get('/board', async (c) => {
   };
   const [projects, roleRows] = await Promise.all([
     listProjects(filters),
-    query<{ missing_roles: string }>('SELECT missing_roles FROM projects'),
+    query<{ missing_roles: string }>('SELECT missing_roles FROM projects WHERE hidden = 0'),
   ]);
   const roles = [...new Set(roleRows.flatMap((r) => csv(r.missing_roles)))].sort();
   return page(c, 'Board', <Board projects={projects} filters={filters} roles={roles} viewer={c.get('member')} />);
 });
 
-function projectFromForm(form: FormData): Omit<Project, 'id' | 'owner_email' | 'status' | 'created_at'> {
+function projectFromForm(form: FormData): Omit<Project, 'id' | 'owner_email' | 'status' | 'hidden' | 'created_at'> {
   const text = (k: string) => String(form.get(k) ?? '').trim();
   const imageUrl = text('image_url');
   const faviconUrl = text('favicon_url');
@@ -87,7 +87,7 @@ function timelineFromForm(value: string): string {
   return TIMELINE_OPTIONS.at(Number(value)) ?? '';
 }
 
-async function withSiteMedia(project: Omit<Project, 'id' | 'owner_email' | 'status' | 'created_at'>): Promise<Omit<Project, 'id' | 'owner_email' | 'status' | 'created_at'>> {
+async function withSiteMedia(project: Omit<Project, 'id' | 'owner_email' | 'status' | 'hidden' | 'created_at'>): Promise<Omit<Project, 'id' | 'owner_email' | 'status' | 'hidden' | 'created_at'>> {
   if (!project.demo_url || (project.image_url && project.favicon_url)) return project;
   const preview = await getSitePreview(project.demo_url);
   return {
@@ -116,7 +116,7 @@ app.post('/projects/new', requireApproved, async (c) => {
 // Public: project details are browsable; acting on them is gated.
 app.get('/projects/:id', async (c) => {
   const project = await getProject(Number(c.req.param('id')));
-  if (!project) return c.notFound();
+  if (!project || (project.hidden && c.get('member')?.email !== project.owner_email)) return c.notFound();
   const interests = await listInterests(project.id);
   return page(c, project.title, <ProjectDetail project={project} interests={interests} viewer={c.get('member')} />);
 });
@@ -152,10 +152,33 @@ app.post('/projects/:id/status', requireApproved, async (c) => {
   return c.redirect(`/projects/${project.id}?toast=status-updated`);
 });
 
+app.post('/projects/:id/hide', requireApproved, async (c) => {
+  const project = await getProject(Number(c.req.param('id')));
+  const member = c.get('member') as Member;
+  if (!project || project.owner_email !== member.email) return c.redirect('/');
+  const hidden = project.hidden ? 0 : 1;
+  await query('UPDATE projects SET hidden = $1 WHERE id = $2', [hidden, project.id]);
+  return c.redirect(`/projects/${project.id}?toast=${hidden ? 'project-hidden' : 'project-shown'}`);
+});
+
+app.post('/projects/:id/delete', requireApproved, async (c) => {
+  const project = await getProject(Number(c.req.param('id')));
+  const member = c.get('member') as Member;
+  if (!project || project.owner_email !== member.email) return c.redirect('/');
+  await query(
+    `WITH deleted_interests AS (
+       DELETE FROM interests WHERE project_id = $1
+     )
+     DELETE FROM projects WHERE id = $1`,
+    [project.id]
+  );
+  return c.redirect('/board?toast=project-deleted');
+});
+
 app.post('/projects/:id/interest', requireApproved, async (c) => {
   const project = await getProject(Number(c.req.param('id')));
   const member = c.get('member') as Member;
-  if (!project || project.owner_email === member.email) return c.redirect('/');
+  if (!project || project.hidden || project.owner_email === member.email) return c.redirect('/');
   const form = await c.req.formData();
   await query(
     `INSERT INTO interests (project_id, member_email, role, note) VALUES ($1, $2, $3, $4)
