@@ -2,7 +2,7 @@ import type { Child } from 'hono/jsx';
 import type { Member } from '../db';
 import { avatarInitials, avatarSrc, type AvatarMember } from '../avatar';
 
-const SITE_URL = 'https://formidableproducts.vercel.app';
+const SITE_URL = 'https://products.formidable.builders';
 const SITE_DESCRIPTION = 'Projects close to launch need the right people.';
 const OG_IMAGE_URL = `${SITE_URL}/formidable-products-og.png`;
 

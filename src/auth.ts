@@ -32,15 +32,21 @@ export const withMember: MiddlewareHandler<Env> = async (c, next) => {
         const user = await c.get('clerk').users.getUser(auth.userId);
         const email = user.primaryEmailAddress?.emailAddress?.toLowerCase();
         if (email) {
-          member = await queryOne<Member>(
+          // xmax = 0 distinguishes a freshly inserted row from ON CONFLICT linking an existing one.
+          const row = await queryOne<Member & { is_new: boolean }>(
             `INSERT INTO members (email, clerk_id, name)
              VALUES ($1, $2, $3)
              ON CONFLICT (email) DO UPDATE
                SET clerk_id = EXCLUDED.clerk_id,
                    name = CASE WHEN members.name = '' THEN EXCLUDED.name ELSE members.name END
-             RETURNING *`,
+             RETURNING *, (xmax = 0) AS is_new`,
             [email, auth.userId, user.fullName ?? '']
           );
+          member = row;
+          if (row?.is_new) {
+            const { sendWelcomeEmails } = await import('./email');
+            await sendWelcomeEmails(row.email, row.name);
+          }
         }
       }
     }

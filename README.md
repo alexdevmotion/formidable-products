@@ -2,7 +2,7 @@
 
 A project board for the Formidable Founders group. Share products that are close to launch, the collaborators still needed, and what is on offer (pay, revenue share, or equity).
 
-**Live app:** [formidableproducts.vercel.app](https://formidableproducts.vercel.app)
+**Live app:** [products.formidable.builders](https://products.formidable.builders)
 
 ## Contributing
 

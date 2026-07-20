@@ -8,6 +8,7 @@ import { ProjectDetail, ProjectForm } from './pages/project';
 import { AdminPage, MembersPage, Pending, ProfileForm, Landing } from './pages/people';
 import { SignInPage, SignOutPage } from './pages/auth';
 import { externalHttpUrl, getSitePreview } from './site-preview';
+import { sendDecisionEmail } from './email';
 import { avatarFromForm } from './avatar';
 
 const app = new Hono<Env>();
@@ -231,9 +232,17 @@ app.post('/admin', requireAdmin, async (c) => {
   const action = String(form.get('action') ?? '');
   if (email) {
     if (action === 'approve') {
-      await query('UPDATE members SET approved = 1 WHERE email = $1', [email]);
+      const member = await queryOne<Member>(
+        'UPDATE members SET approved = 1 WHERE email = $1 AND approved = 0 RETURNING *',
+        [email]
+      );
+      if (member) await sendDecisionEmail(member.email, member.name, true);
     } else if (action === 'reject') {
-      await query('DELETE FROM members WHERE email = $1 AND approved = 0 AND is_admin = 0', [email]);
+      const member = await queryOne<Member>(
+        'DELETE FROM members WHERE email = $1 AND approved = 0 AND is_admin = 0 RETURNING *',
+        [email]
+      );
+      if (member) await sendDecisionEmail(member.email, member.name, false);
     }
   }
   return c.redirect(`/admin?toast=${action === 'approve' ? 'member-approved' : 'member-removed'}`);
