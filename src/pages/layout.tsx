@@ -5,6 +5,16 @@ import { avatarInitials, avatarSrc, type AvatarMember } from '../avatar';
 const SITE_URL = 'https://products.formidable.builders';
 const SITE_DESCRIPTION = 'Projects close to launch need the right people.';
 const OG_IMAGE_URL = `${SITE_URL}/formidable-products-og.png`;
+const THEME_STORAGE_KEY = 'formidable-products-theme';
+
+const THEME_INIT_SCRIPT = `
+  try {
+    const savedTheme = localStorage.getItem('${THEME_STORAGE_KEY}');
+    document.documentElement.dataset.theme = savedTheme === 'light' ? 'light' : 'dark';
+  } catch {
+    document.documentElement.dataset.theme = 'dark';
+  }
+`;
 
 function frontendApiFrom(publishableKey: string): string {
   try {
@@ -33,6 +43,21 @@ export function EuAccBadge() {
   );
 }
 
+function ThemeToggle() {
+  return (
+    <button aria-label="Use light theme" aria-pressed="false" class="theme-toggle" data-theme-toggle type="button">
+      <svg aria-hidden="true" class="theme-toggle-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="3.5" />
+        <path d="M12 2.5v2M12 19.5v2M21.5 12h-2M4.5 12h-2M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4M18.7 18.7l-1.4-1.4M6.7 6.7 5.3 5.3" />
+      </svg>
+      <span class="theme-toggle-label">Light theme</span>
+      <span aria-hidden="true" class="theme-switch">
+        <span></span>
+      </span>
+    </button>
+  );
+}
+
 function NavLinks(props: { member: Member | null; mobile?: boolean }) {
   const className = props.mobile ? 'nav nav-sheet' : 'nav';
   return (
@@ -43,6 +68,7 @@ function NavLinks(props: { member: Member | null; mobile?: boolean }) {
       <a data-nav-path="/members" href="/members">
         Members
       </a>
+      <ThemeToggle />
       {props.member ? (
         <>
           <a class="nav-profile" data-nav-path="/me" href="/me">
@@ -70,6 +96,28 @@ function NavLinks(props: { member: Member | null; mobile?: boolean }) {
 }
 
 const UI_SCRIPT = `
+  const themeStorageKey = '${THEME_STORAGE_KEY}';
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+  const themeToggles = document.querySelectorAll('[data-theme-toggle]');
+  const applyTheme = (theme) => {
+    const isLight = theme === 'light';
+    document.documentElement.dataset.theme = isLight ? 'light' : 'dark';
+    if (themeColor) themeColor.content = isLight ? '#f5f1e7' : '#10161f';
+    themeToggles.forEach((toggle) => {
+      toggle.setAttribute('aria-pressed', String(isLight));
+      toggle.setAttribute('aria-label', isLight ? 'Use dark theme' : 'Use light theme');
+    });
+  };
+  applyTheme(document.documentElement.dataset.theme);
+  themeToggles.forEach((toggle) => {
+    toggle.addEventListener('click', () => {
+      const theme = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+      applyTheme(theme);
+      try { localStorage.setItem(themeStorageKey, theme); } catch {}
+      if (document.querySelector('.auth-hero')) location.reload();
+    });
+  });
+
   const syncAuthenticatedNavigation = () => {
     document.querySelectorAll('[data-auth-navigation="signed-out"]').forEach((navigation) => {
       const profile = document.createElement('a');
@@ -542,6 +590,7 @@ export function Layout(props: { title?: string; member: Member | null; publishab
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="theme-color" content="#10161f" />
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }}></script>
         <meta name="description" content={SITE_DESCRIPTION} />
         <link rel="canonical" href={SITE_URL} />
         <meta property="og:type" content="website" />

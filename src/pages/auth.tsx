@@ -12,7 +12,7 @@ function OnClerkReady(props: { run: string }) {
 
 // Clerk appearance mapped to the site's palette (styles.css :root values).
 const APPEARANCE = `
-  var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  var dark = document.documentElement.dataset.theme !== 'light';
   var appearance = {
     variables: dark ? {
       colorBackground: '#161d27',

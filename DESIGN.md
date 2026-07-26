@@ -2,7 +2,7 @@
 
 ## 1. Atmosphere & Identity
 
-Night-flight runway lights: a dark ink-blue control room where nearly-finished products taxi toward launch. The visual signature is the lit runway — a dashed centerline strip whose amber-lit portion shows how far a project has come, ending in a glowing threshold marker. Signal amber is the single interactive accent (runway lights, commitment, focus); mint green marks open projects that still need people.
+Runway lights at night and by day: an ink-blue control room is the default, with a warm ivory daylight mode available from the navigation. Nearly-finished products taxi toward launch in both palettes. The visual signature is the lit runway — a dashed centerline strip whose amber-lit portion shows how far a project has come, ending in a glowing threshold marker. Signal amber is the single interactive accent (runway lights, commitment, focus); mint green marks open projects that still need people.
 
 The FF monogram uses two offset, open F forms: an ivory F for the founder and an amber F for the product. Display type is Bricolage Grotesque; emphasized words inside headlines switch to Instrument Serif italic in amber — the one deliberate flourish.
 
@@ -28,6 +28,8 @@ The FF monogram uses two offset, open F forms: an ivory F for the founder and an
 
 - Use CSS variables only. Amber signals an action, selection, progress, or keyboard focus; it never decorates static body copy. Mint is reserved for the open-project state.
 - State color is always paired with text or a label; color never carries meaning alone.
+- Dark mode remains the default. The navigation switch stores an explicit light/dark choice locally and applies it before styles load to avoid a flash of the wrong palette.
+- Light mode uses warm paper surfaces, ink-blue text, darker amber/mint signals, and shadow for elevation. Dark mode uses tonal surface steps and restrained glow.
 
 ## 3. Typography
 
