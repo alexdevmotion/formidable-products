@@ -49,7 +49,7 @@ test('Given the landing page, when it renders, then the branded launch visual su
   const people = await readFile(new URL('../src/pages/people.tsx', import.meta.url), 'utf8');
 
   assert.match(people, /class="landing-visual"/);
-  assert.match(people, /src="\/formidable-products-og\.png"/);
+  assert.match(people, /src="\/formidable-products-og-v2\.png"/);
 });
 
 test('Given a narrow landing page, when the visual exceeds the viewport, then the document remains scrollable', async () => {

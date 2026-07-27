@@ -15,23 +15,23 @@ const APPEARANCE = `
   var dark = document.documentElement.dataset.theme !== 'light';
   var appearance = {
     variables: dark ? {
-      colorBackground: '#161d27',
-      colorText: '#f2f0ea',
-      colorTextSecondary: '#9aa5b1',
-      colorInputBackground: '#0f151d',
-      colorInputText: '#f2f0ea',
-      colorNeutral: '#f2f0ea',
-      colorPrimary: '#e8a13f',
-      colorTextOnPrimaryBackground: '#241503',
+      colorBackground: '#0f0f1f',
+      colorText: '#f0f0f5',
+      colorTextSecondary: '#9090a0',
+      colorInputBackground: '#0a0a1a',
+      colorInputText: '#f0f0f5',
+      colorNeutral: '#f0f0f5',
+      colorPrimary: '#ffd900',
+      colorTextOnPrimaryBackground: '#050510',
       colorShimmer: 'rgba(255,255,255,0.08)',
-      borderRadius: '14px'
+      borderRadius: '2px'
     } : {
       colorBackground: '#ffffff',
-      colorText: '#141b22',
-      colorTextSecondary: '#5b6773',
-      colorPrimary: '#b06f10',
+      colorText: '#0a0a0f',
+      colorTextSecondary: '#3a3a45',
+      colorPrimary: '#003399',
       colorTextOnPrimaryBackground: '#ffffff',
-      borderRadius: '14px'
+      borderRadius: '2px'
     }
   };
 `;

@@ -14,20 +14,20 @@ A private project board for products that are 80–95% done. Founders post what 
 
 ## Brand Personality
 
-Confident, warm, understated. A night-flight control room, not a startup dashboard: calm dark surfaces, one amber signal color, information delivered in the group's plain, direct voice. It should feel like a tool made by friends for friends, with craft that rewards a second look.
+Confident, warm, and culturally grounded. Digital Heritage brings Romanian cross-stitch geometry into a precise cyberpunk product interface: deep-space or parchment surfaces, yellow/blue primary signals, red heritage marks, and information delivered in the group's plain, direct voice. It should feel like a tool made by friends for friends and unmistakably part of the same Formidable family as eu/acc and Formidable Builders.
 
 ## Anti-references
 
 - Generic SaaS dashboards: stat tiles, gradient heroes, glassmorphism everywhere.
 - Job boards and marketplaces (LinkedIn, AngelList): no corporate recruiting energy.
-- Templated AI aesthetics: cream + terracotta serif landing pages, neon-on-black crypto looks.
+- Templated AI aesthetics: cream + terracotta serif landing pages, indiscriminate neon-on-black crypto looks, or decorative folklore pasted onto a generic dashboard.
 
 ## Design Principles
 
 - Simplicity first: the standing project directive. Every feature and flourish must survive the "is this needed?" test.
-- The runway is the story: distance-to-launch is the one metric that matters; the lit-runway motif carries it everywhere.
+- The launch path is the story: distance-to-launch is the one metric that matters; the lit progress motif carries it everywhere.
 - Server-rendered honesty: no SPA; native platform behavior (forms, dialogs) enhanced, never replaced.
-- One accent, spent deliberately: amber marks action and progress only; the rest stays quiet.
+- A small shared palette, spent deliberately: yellow/blue marks action and progress, red carries heritage geometry, cyan carries future-facing information, and the rest stays quiet.
 
 ## Accessibility & Inclusion
 

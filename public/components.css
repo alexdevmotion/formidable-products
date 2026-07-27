@@ -8,16 +8,32 @@
   min-height: 4.5rem;
   gap: var(--space-4);
   padding: 0 max(1rem, calc((100% - 75rem) / 2));
-  border-bottom: 1px solid var(--border-faint);
+  border-bottom: 0;
   background: color-mix(in oklch, var(--background) 82%, transparent);
   backdrop-filter: blur(1.25rem);
 }
-.wordmark { display: inline-flex; align-items: center; flex: none; min-height: 2.5rem; font-family: var(--display); font-size: 1.1rem; font-weight: 700; letter-spacing: -0.04em; }
+.topbar::after {
+  position: absolute;
+  right: 0;
+  bottom: -0.25rem;
+  left: 0;
+  height: 0.25rem;
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--primary) 0 0.25rem,
+    transparent 0.25rem 0.5rem,
+    var(--secondary) 0.5rem 0.75rem,
+    transparent 0.75rem 1rem
+  );
+  content: '';
+  opacity: 0.8;
+}
+.wordmark { display: inline-flex; align-items: center; flex: none; min-height: 2.5rem; font-family: var(--display); font-size: 1.1rem; font-weight: 400; letter-spacing: 0.025em; }
 .brand-mark { flex: none; margin-right: var(--space-2); }
 .wordmark span + span { margin-left: 0.28ch; color: var(--primary-text); }
 .nav { display: none; align-items: center; gap: var(--space-1); }
 .nav-auth-links { display: contents; }
-.nav a { position: relative; display: inline-flex; align-items: center; min-height: 2.5rem; padding: var(--space-2) var(--space-3); color: var(--muted-foreground); font-size: 0.9rem; font-weight: 650; transition: color 140ms cubic-bezier(0.16, 1, 0.3, 1); }
+.nav a { position: relative; display: inline-flex; align-items: center; min-height: 2.5rem; padding: var(--space-2) var(--space-3); color: var(--muted-foreground); font-family: var(--mono); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; transition: color 140ms cubic-bezier(0.16, 1, 0.3, 1); }
 .nav a:not(.btn-primary)::after { position: absolute; right: var(--space-3); bottom: 0.3rem; left: var(--space-3); height: 2px; background: var(--primary); content: ''; transform: scaleX(0); transform-origin: left; transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1); }
 .nav a:hover, .nav a[aria-current='page'] { color: var(--foreground); }
 .nav a:hover::after, .nav a[aria-current='page']::after { transform: scaleX(1); }
@@ -46,15 +62,18 @@
   background: var(--surface-translucent);
   color: var(--foreground);
   cursor: pointer;
-  font-size: 0.9rem;
-  font-weight: 650;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
   white-space: nowrap;
   transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), border-color 140ms cubic-bezier(0.16, 1, 0.3, 1), background 140ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 .btn:hover, .icon-button:hover { border-color: var(--primary-border-hover); background: var(--surface-hover); }
 .btn:active, .icon-button:active { transform: translateY(1px) scale(0.985); }
 .btn-primary { border-color: transparent; background: var(--primary); color: var(--primary-foreground); }
-.btn-primary:hover { background: var(--primary-hover); box-shadow: var(--glow-primary); }
+.btn-primary:hover { background: var(--primary-hover); box-shadow: var(--glow-primary); transform: translateY(-0.125rem); }
 .btn-ghost { border-color: transparent; background: transparent; color: var(--muted-foreground); }
 .btn-big { min-height: 3rem; padding-inline: var(--space-5); }
 .icon-button { min-height: 2.5rem; padding: var(--space-2) var(--space-3); background: transparent; color: var(--muted-foreground); }
@@ -76,7 +95,7 @@ input[type='range'] { padding: 0; accent-color: var(--primary); }
 input[type='checkbox'] { width: auto; accent-color: var(--primary); }
 
 .stack-form { display: grid; gap: var(--space-4); }
-.stack-form label { display: grid; gap: var(--space-2); color: var(--foreground); font-size: 0.9rem; font-weight: 650; }
+.stack-form label { display: grid; gap: var(--space-2); color: var(--foreground); font-family: var(--mono); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.03em; }
 .stack-form fieldset { display: flex; flex-wrap: wrap; gap: var(--space-3); margin: 0; border: 1px solid var(--border); border-radius: var(--radius); padding: var(--space-4); }
 .stack-form legend { padding-inline: var(--space-1); color: var(--muted-foreground); font-size: 0.85rem; font-weight: 650; }
 .stack-form .check { display: flex; align-items: center; gap: var(--space-2); color: var(--muted-foreground); font-weight: 500; }
@@ -121,11 +140,11 @@ input[type='checkbox'] { width: auto; accent-color: var(--primary); }
 .chip-remove svg { width: 0.8rem; height: 0.8rem; }
 
 .badges { display: flex; flex-wrap: wrap; gap: var(--space-2); }
-.badge { border: 1px solid var(--border); border-radius: 0.35rem; padding: 0.15rem 0.45rem; color: var(--muted-foreground); font-family: var(--mono); font-size: 0.75rem; overflow-wrap: anywhere; }
+.badge { border: 1px solid var(--border); border-radius: 0; padding: 0.15rem 0.45rem; color: var(--muted-foreground); font-family: var(--mono); font-size: 0.75rem; overflow-wrap: anywhere; }
 .badge-role { border-color: var(--primary-border); background: var(--primary-subtle); color: var(--primary-text); }
 .badge-comp { border-style: dashed; }
 
-/* Runway: a lit landing strip. Dashed centerline, amber lit portion, glowing threshold marker. */
+/* Launch path: a lit progress strip with a glowing threshold marker. */
 .runway { display: flex; align-items: center; gap: var(--space-3); }
 .runway-track {
   position: relative;
@@ -186,6 +205,16 @@ input[type='checkbox'] { width: auto; accent-color: var(--primary); }
   padding: var(--space-3);
   background: color-mix(in oklch, var(--surface) 78%, transparent);
   backdrop-filter: blur(0.75rem);
+}
+.filterbar::before {
+  position: absolute;
+  top: -1px;
+  bottom: -1px;
+  left: -1px;
+  width: 0.2rem;
+  background: var(--secondary);
+  box-shadow: 0 0 0.8rem rgb(196 30 58 / 0.22);
+  content: '';
 }
 .filterbar form { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
 .filter-search { position: relative; flex: 1 1 14rem; min-width: 11rem; }
@@ -307,15 +336,31 @@ input[type='checkbox'] { width: auto; accent-color: var(--primary); }
 .toast span { flex: 1; font-size: 0.9rem; font-weight: 650; }
 .toast button { min-width: 2.5rem; min-height: 2.5rem; border: 0; padding: 0; background: transparent; color: var(--muted-foreground); cursor: pointer; font-size: 0.75rem; }
 
-.footer { display: grid; place-items: center; gap: var(--space-3); padding: var(--space-8) var(--space-4); border-top: 1px solid var(--border-faint); color: var(--subtle-foreground); font-size: 0.85rem; text-align: center; }
+.footer { position: relative; display: grid; place-items: center; gap: var(--space-3); padding: var(--space-8) var(--space-4); border-top: 0; color: var(--subtle-foreground); font-size: 0.85rem; text-align: center; }
+.footer::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 0.25rem;
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--primary) 0 0.25rem,
+    transparent 0.25rem 0.5rem,
+    var(--secondary) 0.5rem 0.75rem,
+    transparent 0.75rem 1rem
+  );
+  content: '';
+  opacity: 0.55;
+}
 .footer-tagline, .footer-location, .footer-attributions, .footer-badge { display: inline-flex; align-items: center; }
 .footer-tagline { flex-wrap: wrap; justify-content: center; gap: var(--space-3); }
 .footer-location, .footer-badge { gap: var(--space-1); font-family: var(--mono); font-size: 0.78rem; }
 .footer-attributions { flex-wrap: nowrap; justify-content: center; gap: var(--space-2); }
-.footer-badge { min-height: 2.5rem; border: 1px solid var(--border); border-radius: 999px; padding: 0.35rem 0.7rem; transition: border-color 140ms cubic-bezier(0.16, 1, 0.3, 1), color 140ms cubic-bezier(0.16, 1, 0.3, 1); }
+.footer-badge { min-height: 2.5rem; border: 1px solid var(--border); border-radius: 0; padding: 0.35rem 0.7rem; transition: border-color 140ms cubic-bezier(0.16, 1, 0.3, 1), color 140ms cubic-bezier(0.16, 1, 0.3, 1); }
 .footer-badge:hover { border-color: var(--primary); color: var(--foreground); }
 .eu-acc-badge { padding-block: 0.4rem; }
-:root[data-theme='light'] .eu-acc-badge { border-color: oklch(0.3 0.028 240); background: oklch(0.24 0.028 240); }
+:root[data-theme='light'] .eu-acc-badge { border-color: #050510; background: #050510; }
 .eu-acc-logo { width: 4.6rem; height: auto; }
 .location-pin { width: 0.9rem; height: 0.9rem; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; }
 .codex-icon { display: inline-flex; font-size: 0.95rem; }

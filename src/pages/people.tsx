@@ -147,7 +147,7 @@ export function Landing(props: { projectCount: number }) {
         </div>
       </div>
       <figure class="landing-visual">
-        <img alt="A lit runway leading toward a green launch beacon." decoding="async" fetchpriority="high" height="630" src="/formidable-products-og.png" width="1200" />
+        <img alt="A Digital Heritage launch path made from Romanian cross-stitch geometry." decoding="async" fetchpriority="high" height="630" src="/formidable-products-og-v2.png" width="1200" />
         <figcaption><span>Project runway</span><strong>The last 15%</strong></figcaption>
       </figure>
     </section>

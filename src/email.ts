@@ -24,24 +24,25 @@ async function send(to: string, subject: string, html: string) {
   }
 }
 
-// Email-client-safe rendition of the site theme: dark blue-charcoal surfaces,
-// warm amber accent, serif-italic emphasis (hex approximations of the oklch tokens).
+// Email-client-safe rendition of Digital Heritage. Webfont support is too
+// inconsistent for transactional email, so pixel headings fall back to mono.
 const T = {
-  background: '#10161f',
-  card: '#171e29',
-  border: '#333d4b',
-  foreground: '#f5f2e9',
-  muted: '#a6afbd',
-  primary: '#eab160',
-  primaryForeground: '#322408',
+  background: '#050510',
+  card: '#0f0f1f',
+  border: '#252535',
+  foreground: '#f0f0f5',
+  muted: '#9090a0',
+  primary: '#ffd900',
+  primaryForeground: '#050510',
+  heritage: '#c41e3a',
   sans: "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif",
-  serif: "'Instrument Serif', Georgia, serif",
+  mono: "'SFMono-Regular', Consolas, 'Liberation Mono', monospace",
 };
 
 const button = (href: string, label: string) => `
   <table role="presentation" cellpadding="0" cellspacing="0" style="margin: 28px 0 4px;">
-    <tr><td style="border-radius: 10px; background: ${T.primary};">
-      <a href="${href}" style="display: inline-block; padding: 12px 24px; font-family: ${T.sans}; font-size: 15px; font-weight: 600; color: ${T.primaryForeground}; text-decoration: none; border-radius: 10px;">${label}</a>
+    <tr><td style="border-radius: 2px; background: ${T.primary};">
+      <a href="${href}" style="display: inline-block; padding: 12px 24px; font-family: ${T.mono}; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: ${T.primaryForeground}; text-decoration: none; border-radius: 2px;">${label}</a>
     </td></tr>
   </table>`;
 
@@ -52,16 +53,16 @@ const layout = (heading: string, body: string) => `<!doctype html>
       <tr><td align="center">
         <table role="presentation" width="560" cellpadding="0" cellspacing="0" style="max-width: 560px; width: 100%;">
           <tr><td style="padding: 0 8px 20px;">
-            <span style="font-family: ${T.sans}; font-size: 17px; font-weight: 700; letter-spacing: -0.01em; color: ${T.foreground};">Formidable</span>
-            <span style="font-family: ${T.serif}; font-style: italic; font-size: 18px; color: ${T.primary};">&nbsp;Products</span>
+            <span style="font-family: ${T.mono}; font-size: 17px; font-weight: 600; letter-spacing: 0.02em; color: ${T.foreground};">Formidable</span>
+            <span style="font-family: ${T.mono}; font-size: 17px; color: ${T.primary};">&nbsp;Products</span>
           </td></tr>
-          <tr><td style="background: ${T.card}; border: 1px solid ${T.border}; border-radius: 16px; padding: 36px 32px;">
-            <h1 style="margin: 0 0 16px; font-family: ${T.sans}; font-size: 24px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.25; color: ${T.foreground};">${heading}</h1>
+          <tr><td style="background: ${T.card}; border: 1px solid ${T.border}; border-top: 4px solid ${T.heritage}; border-radius: 4px; padding: 36px 32px;">
+            <h1 style="margin: 0 0 16px; font-family: ${T.mono}; font-size: 24px; font-weight: 600; letter-spacing: 0.01em; line-height: 1.25; color: ${T.foreground};">${heading}</h1>
             <div style="font-family: ${T.sans}; font-size: 15px; line-height: 1.65; color: ${T.muted};">${body}</div>
           </td></tr>
           <tr><td style="padding: 20px 8px 0;">
             <p style="margin: 0; font-family: ${T.sans}; font-size: 12px; line-height: 1.6; color: ${T.muted};">
-              Formidable Products — <span style="font-family: ${T.serif}; font-style: italic;">projects close to launch need the right people.</span><br />
+              Formidable Products — <span>projects close to launch need the right people.</span><br />
               <a href="${SITE_URL}" style="color: ${T.primary}; text-decoration: none;">${SITE_URL.replace('https://', '')}</a>
             </p>
           </td></tr>

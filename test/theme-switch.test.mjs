@@ -21,6 +21,26 @@ test('Given the shared navigation, when a visitor chooses light theme, then the 
   assert.match(components, /\.theme-toggle\[aria-pressed='true'\]/);
 });
 
+test('Given the product shell, when it renders either theme, then it uses the shared Digital Heritage tokens and typography', async () => {
+  const [layout, styles, components] = await Promise.all([
+    readFile(new URL('../src/pages/layout.tsx', import.meta.url), 'utf8'),
+    readFile(new URL('../public/styles.css', import.meta.url), 'utf8'),
+    readFile(new URL('../public/components.css', import.meta.url), 'utf8'),
+  ]);
+
+  assert.match(styles, /--background: #050510/);
+  assert.match(styles, /--primary: #ffd900/);
+  assert.match(styles, /--secondary: #c41e3a/);
+  assert.match(styles, /--cyber: #00f0ff/);
+  assert.match(styles, /:root\[data-theme='light'\][\s\S]*--background: #faf8f0/);
+  assert.match(styles, /:root\[data-theme='light'\][\s\S]*--primary: #003399/);
+  assert.match(styles, /GeistPixel-Circle\.woff2/);
+  assert.match(styles, /GeistPixel-Square\.woff2/);
+  assert.match(components, /repeating-linear-gradient\(/);
+  assert.match(layout, /content="#050510"/);
+  assert.match(layout, /isLight \? '#faf8f0' : '#050510'/);
+});
+
 test('Given the sign-in page, when light theme is active, then Clerk uses its light appearance', async () => {
   const auth = await readFile(new URL('../src/pages/auth.tsx', import.meta.url), 'utf8');
 
