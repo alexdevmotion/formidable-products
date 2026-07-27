@@ -4,7 +4,7 @@ import { avatarInitials, avatarSrc, type AvatarMember } from '../avatar';
 
 const SITE_URL = 'https://products.formidable.builders';
 const SITE_DESCRIPTION = 'Projects close to launch need the right people.';
-const OG_IMAGE_URL = `${SITE_URL}/formidable-products-og-v2.png`;
+const OG_IMAGE_URL = `${SITE_URL}/formidable-products-og.png`;
 const THEME_STORAGE_KEY = 'formidable-products-theme';
 
 const THEME_INIT_SCRIPT = `

@@ -2,9 +2,9 @@
 
 ## 1. Atmosphere & Identity
 
-Digital Heritage combines Romanian cross-stitch geometry with a restrained cyberpunk interface language. Deep-space black is the default canvas, with a warm parchment daylight mode available from the navigation. Nearly-finished products still move along a launch path, but that path is now rendered as a pixel-grid artifact within the shared Formidable family rather than an airport-control-room metaphor.
+Digital Heritage combines Romanian color memory and geometric craft logic with a restrained cyberpunk interface language. Deep-space black is the default canvas, with a warm parchment daylight mode available from the navigation. Nearly-finished products move through a fragmented archive grid: offset nodes, interrupted signal paths, and stepped geometry connect the product to the shared Formidable family without reproducing literal folk motifs or textile layouts.
 
-The FF monogram uses two offset, open F forms inside a squared embroidered frame: an ivory F for the founder and a yellow F for the product. Red corner stitches and cyan side signals connect it to the shared system. Geist is the interface face, Geist Mono carries labels and data, Geist Pixel Circle carries headings, and Geist Pixel Square carries decorative pattern language.
+The FF monogram uses two offset, open F forms inside an incomplete signal frame: an ivory F for the founder and a yellow F for the product. An asymmetric red path, cyan side signals, and isolated data nodes connect it to the shared system. Geist is the interface face, Geist Mono carries labels and data, Geist Pixel Circle carries headings, and Geist Pixel Square carries decorative pattern language.
 
 ## 2. Color
 
@@ -19,14 +19,14 @@ The FF monogram uses two offset, open F forms inside a squared embroidered frame
 | Text/secondary | `--muted-foreground` | `#9090a0` | Supporting copy and metadata |
 | Border/default | `--border` | `#252535` | Dividers and controls |
 | Accent/primary | `--primary` | `#ffd900` | Primary actions, focus, and launch progress |
-| Heritage | `--secondary` | `#c41e3a` | Cross-stitch geometry and heritage signals |
+| Heritage | `--secondary` | `#c41e3a` | Archive fragments and heritage signals |
 | Cyber | `--cyber` | `#00f0ff` | Future-facing information accents |
 | Status/success | `--success` | `#64f2b8` | Open-project state |
 | Status/destructive | `--destructive` | `#ef4444` | Destructive actions and errors |
 
 ### Rules
 
-- Use CSS variables only. Yellow signals action, selection, progress, or keyboard focus. Romanian red belongs to heritage patterns and exceptional secondary emphasis; cyan belongs to future-facing information states. Mint remains reserved for the open-project state.
+- Use CSS variables only. Yellow signals action, selection, progress, or keyboard focus. Romanian red belongs to sparse archive fragments and exceptional secondary emphasis; cyan belongs to future-facing information states. Mint remains reserved for the open-project state.
 - State color is always paired with text or a label; color never carries meaning alone.
 - Dark mode remains the default. The navigation switch stores an explicit light/dark choice locally and applies it before styles load to avoid a flash of the wrong palette.
 - Light mode uses `#faf8f0` parchment surfaces, `#003399` EU blue as its primary, darker status signals, and shadow for elevation. Dark mode uses tonal space-black surfaces and restrained glow.
@@ -119,7 +119,7 @@ The FF monogram uses two offset, open F forms inside a squared embroidered frame
 
 ## 7. Depth & Surface
 
-**Strategy: mixed.** Tonal surface steps establish hierarchy. A restrained yellow or blue glow is reserved for active and transient layers; persistent cards use crisp borders and pattern rails rather than soft glass effects.
+**Strategy: mixed.** Tonal surface steps establish hierarchy. A restrained yellow or blue glow is reserved for active and transient layers; persistent cards use crisp borders and irregular signal rails rather than soft glass effects.
 
 ## 8. Accessibility Constraints & Accepted Debt
 

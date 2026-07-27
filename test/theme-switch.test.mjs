@@ -36,9 +36,18 @@ test('Given the product shell, when it renders either theme, then it uses the sh
   assert.match(styles, /:root\[data-theme='light'\][\s\S]*--primary: #003399/);
   assert.match(styles, /GeistPixel-Circle\.woff2/);
   assert.match(styles, /GeistPixel-Square\.woff2/);
-  assert.match(components, /repeating-linear-gradient\(/);
+  assert.match(components, /\.topbar::after[\s\S]*linear-gradient\(/);
   assert.match(layout, /content="#050510"/);
   assert.match(layout, /isLight \? '#faf8f0' : '#050510'/);
+});
+
+test('Given the product shell, when its page backdrop renders, then it matches the Formidable Products section pattern', async () => {
+  const styles = await readFile(new URL('../public/styles.css', import.meta.url), 'utf8');
+
+  assert.match(styles, /radial-gradient\(circle at 2px 2px,[\s\S]*var\(--primary\) 10%/);
+  assert.match(styles, /radial-gradient\(circle at 1px 1px,[\s\S]*var\(--border\) 20%/);
+  assert.match(styles, /background-size: 20px 20px, 8px 8px/);
+  assert.doesNotMatch(styles, /body::before/);
 });
 
 test('Given the sign-in page, when light theme is active, then Clerk uses its light appearance', async () => {

@@ -147,7 +147,48 @@ export function Landing(props: { projectCount: number }) {
         </div>
       </div>
       <figure class="landing-visual">
-        <img alt="A Digital Heritage launch path made from Romanian cross-stitch geometry." decoding="async" fetchpriority="high" height="630" src="/formidable-products-og-v2.png" width="1200" />
+        <svg
+          aria-hidden="true"
+          class="heritage-map"
+          preserveAspectRatio="xMidYMid slice"
+          viewBox="0 0 720 560"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <defs>
+            <pattern height="40" id="archive-grid" patternUnits="userSpaceOnUse" width="40">
+              <path class="map-grid-line" d="M40 0H0V40" fill="none" />
+              <rect class="map-grid-node" height="2" width="2" x="2" y="2" />
+            </pattern>
+          </defs>
+          <rect class="map-grid" height="560" width="720" />
+          <path class="map-axis" d="M0 104H264M544 456H720M616 0V88" />
+          <path class="map-signal" d="M72 120H184V160H304V112H448V168H608" />
+          <path class="map-route-shadow" d="M56 472H152V408H272V336H416V256H544V176H672" />
+          <path class="map-route" d="M56 472H152V408H272V336H416V256H544V176H672" />
+          <path class="map-route-complete" d="M56 472H152V408H272V336H416V256H544V176" />
+          <g class="map-fragments">
+            <path d="M88 224h12v12H88zM112 224h8v8h-8zM88 248h8v8h-8z" />
+            <path d="M336 64h8v8h-8zM352 72h12v12h-12zM376 56h8v8h-8z" />
+            <path d="M480 400h12v12h-12zM504 384h8v8h-8zM520 408h8v8h-8z" />
+            <path d="M624 296h8v8h-8zM640 304h12v12h-12zM664 288h8v8h-8z" />
+          </g>
+          <g class="map-checkpoints">
+            <rect height="14" width="14" x="145" y="401" />
+            <rect height="14" width="14" x="265" y="329" />
+            <rect height="14" width="14" x="409" y="249" />
+          </g>
+          <g class="map-threshold">
+            <rect height="26" width="26" x="531" y="163" />
+            <rect height="8" width="8" x="540" y="172" />
+          </g>
+          <g class="map-output">
+            <path d="M656 160h32v32h-32zM664 168h16v16h-16z" />
+            <path d="M672 144v-16M672 224v-16M640 176h-16M720 176h-16" />
+          </g>
+          <text class="map-label map-label-start" x="56" y="505">PROJECT / 00</text>
+          <text class="map-label map-label-threshold" x="522" y="214">85% / ACTIVE</text>
+          <text class="map-label map-label-output" text-anchor="end" x="684" y="118">OUTPUT / 100</text>
+        </svg>
         <figcaption><span>Project runway</span><strong>The last 15%</strong></figcaption>
       </figure>
     </section>

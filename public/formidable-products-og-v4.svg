@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" stroke="#252535" stroke-width="1"/>
+      <rect x="2" y="2" width="2" height="2" fill="#3A3A4B"/>
+    </pattern>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="1200" height="630" fill="#050510"/>
+  <rect x="690" width="510" height="630" fill="url(#grid)" opacity=".75"/>
+  <path d="M690 118H814V158H948V110H1100" stroke="#00F0FF" stroke-width="2" stroke-dasharray="3 9" opacity=".75"/>
+  <path d="M704 510H786V448H872V374H964V296H1042V212H1164" stroke="#FFD900" stroke-opacity=".12" stroke-width="18"/>
+  <path d="M704 510H786V448H872V374H964V296H1042V212" stroke="#FFD900" stroke-width="8" stroke-dasharray="18 10" filter="url(#glow)"/>
+  <path d="M1042 212H1164" stroke="#3A3A4B" stroke-width="8" stroke-dasharray="18 10"/>
+  <path d="M706 260h12v12h-12zm28 12h8v8h-8zm-20 20h8v8h-8zM918 180h8v8h-8zm18 12h12v12h-12zm26-24h8v8h-8zM1080 430h12v12h-12zm24-18h8v8h-8zm22 24h8v8h-8z" fill="#C41E3A"/>
+  <rect x="1029" y="199" width="26" height="26" fill="#050510" stroke="#FFD900" stroke-width="4"/>
+  <rect x="1038" y="208" width="8" height="8" fill="#FFD900"/>
+  <path d="M1148 196h32v32h-32zm8 8h16v16h-16zM1164 180v-16m0 80v-16m-32-16h-16m96 0h-16" stroke="#64F2B8" stroke-width="4"/>
+  <path d="M690 552H780" stroke="#C41E3A" stroke-width="4"/>
+  <path d="M802 552H1060" stroke="#FFD900" stroke-width="4"/>
+  <path d="M1128 552H1178" stroke="#00F0FF" stroke-width="4"/>
+  <text x="58" y="118" fill="#F0F0F5" font-family="monospace" font-size="22" font-weight="700" letter-spacing="5">FORMIDABLE PRODUCTS</text>
+  <text x="58" y="252" fill="#F0F0F5" font-family="Arial, sans-serif" font-size="74" font-weight="700">Projects close</text>
+  <text x="58" y="338" fill="#F0F0F5" font-family="Arial, sans-serif" font-size="74" font-weight="700">to launch need</text>
+  <text x="58" y="424" fill="#F0F0F5" font-family="Arial, sans-serif" font-size="74" font-weight="700">the right <tspan fill="#FFD900">people.</tspan></text>
+  <text x="58" y="538" fill="#9090A0" font-family="monospace" font-size="18" font-weight="700" letter-spacing="3">ARCHIVE GRID / ACTIVE ROUTE / 85 → 100</text>
+</svg>
