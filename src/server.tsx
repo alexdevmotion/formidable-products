@@ -1,7 +1,8 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import app from './routes';
+import { requestOrigin } from './request-origin';
 
-type VercelRequest = IncomingMessage & { body?: unknown };
+type VercelRequest = IncomingMessage & { body?: unknown; localProtocol?: 'http' };
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -63,8 +64,7 @@ export default async function handler(request: VercelRequest, response: ServerRe
   const init: RequestInit = { headers: requestHeaders(request), method };
   if (method !== 'GET' && method !== 'HEAD') init.body = await requestBody(request);
 
-  const host = request.headers.host ?? 'localhost';
-  const honoResponse = await app.fetch(new Request(new URL(request.url ?? '/', `https://${host}`), init));
+  const honoResponse = await app.fetch(new Request(new URL(request.url ?? '/', requestOrigin(request)), init));
   response.statusCode = honoResponse.status;
   honoResponse.headers.forEach((value, name) => response.setHeader(name, value));
   response.end(Buffer.from(await honoResponse.arrayBuffer()));

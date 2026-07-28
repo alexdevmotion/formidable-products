@@ -2,9 +2,9 @@
 
 ## 1. Atmosphere & Identity
 
-Runway lights at night and by day: an ink-blue control room is the default, with a warm ivory daylight mode available from the navigation. Nearly-finished products taxi toward launch in both palettes. The visual signature is the lit runway — a dashed centerline strip whose amber-lit portion shows how far a project has come, ending in a glowing threshold marker. Signal amber is the single interactive accent (runway lights, commitment, focus); mint green marks open projects that still need people.
+Digital Heritage combines Romanian color memory and geometric craft logic with a restrained cyberpunk interface language. Deep-space black is the default canvas, with a warm parchment daylight mode available from the navigation. Nearly-finished products move through a fragmented archive grid: offset nodes, interrupted signal paths, and stepped geometry connect the product to the shared Formidable family without reproducing literal folk motifs or textile layouts.
 
-The FF monogram uses two offset, open F forms: an ivory F for the founder and an amber F for the product. Display type is Bricolage Grotesque; emphasized words inside headlines switch to Instrument Serif italic in amber — the one deliberate flourish.
+The FF monogram uses two offset, open F forms inside an incomplete signal frame: an ivory F for the founder and a yellow F for the product. An asymmetric red path, cyan side signals, and isolated data nodes connect it to the shared system. Geist is the interface face, Geist Mono carries labels and data, Geist Pixel Circle carries headings, and Geist Pixel Square carries decorative pattern language.
 
 ## 2. Color
 
@@ -12,24 +12,24 @@ The FF monogram uses two offset, open F forms: an ivory F for the founder and an
 
 | Role | Token | Value | Usage |
 | --- | --- | --- | --- |
-| Surface/primary | `--background` | `oklch(0.165 0.022 240)` ≈ `#10161f` | Page canvas |
-| Surface/secondary | `--surface` | `oklch(0.2 0.024 240)` | Cards and form panels |
-| Surface/elevated | `--surface-raised` | `oklch(0.245 0.026 240)` | Sheets, popovers, dropdown menus, toast |
-| Text/primary | `--foreground` | `oklch(0.95 0.012 90)` warm ivory | Copy and headings |
-| Text/secondary | `--muted-foreground` | `oklch(0.74 0.02 240)` | Supporting copy and metadata |
-| Border/default | `--border` | `oklch(0.32 0.024 240)` | Dividers and controls |
-| Accent/primary | `--primary` | `oklch(0.8 0.14 75)` signal amber | Primary actions, focus, runway lights |
-| Accent/ink | `--primary-foreground` | `oklch(0.23 0.05 75)` | Text on amber surfaces |
-| Status/success | `--success` | `oklch(0.8 0.13 160)` mint | Open-project state |
-| Status/info | `--warning` | `oklch(0.78 0.09 230)` sky | Matched state |
-| Status/destructive | `--destructive` | `oklch(0.72 0.14 25)` | Destructive actions and errors |
+| Surface/primary | `--background` | `#050510` | Deep-space page canvas |
+| Surface/secondary | `--surface` | `#0f0f1f` | Cards and form panels |
+| Surface/elevated | `--surface-raised` | `#1a1a2e` | Sheets, popovers, dropdown menus, toast |
+| Text/primary | `--foreground` | `#f0f0f5` | Copy and headings |
+| Text/secondary | `--muted-foreground` | `#9090a0` | Supporting copy and metadata |
+| Border/default | `--border` | `#252535` | Dividers and controls |
+| Accent/primary | `--primary` | `#ffd900` | Primary actions, focus, and launch progress |
+| Heritage | `--secondary` | `#c41e3a` | Archive fragments and heritage signals |
+| Cyber | `--cyber` | `#00f0ff` | Future-facing information accents |
+| Status/success | `--success` | `#64f2b8` | Open-project state |
+| Status/destructive | `--destructive` | `#ef4444` | Destructive actions and errors |
 
 ### Rules
 
-- Use CSS variables only. Amber signals an action, selection, progress, or keyboard focus; it never decorates static body copy. Mint is reserved for the open-project state.
+- Use CSS variables only. Yellow signals action, selection, progress, or keyboard focus. Romanian red belongs to sparse archive fragments and exceptional secondary emphasis; cyan belongs to future-facing information states. Mint remains reserved for the open-project state.
 - State color is always paired with text or a label; color never carries meaning alone.
 - Dark mode remains the default. The navigation switch stores an explicit light/dark choice locally and applies it before styles load to avoid a flash of the wrong palette.
-- Light mode uses warm paper surfaces, ink-blue text, darker amber/mint signals, and shadow for elevation. Dark mode uses tonal surface steps and restrained glow.
+- Light mode uses `#faf8f0` parchment surfaces, `#003399` EU blue as its primary, darker status signals, and shadow for elevation. Dark mode uses tonal space-black surfaces and restrained glow.
 
 ## 3. Typography
 
@@ -41,10 +41,10 @@ The FF monogram uses two offset, open F forms: an ivory F for the founder and an
 | Lead | `1.05rem` | 400 | 1.55 | Explanatory copy |
 | Metadata | `0.78rem`–`0.85rem` | 400–600 | 1.55 | Footer, badges, and status labels |
 
-- Display: `Bricolage Grotesque`, system sans-serif.
-- Display emphasis (`h1 em`): `Instrument Serif` italic in amber.
-- Metadata: `IBM Plex Mono`, monospace.
-- Body: system UI sans-serif with tabular numerals for counts and progress.
+- Display: `Geist Pixel Circle`, with font synthesis disabled.
+- Decorative patterns: `Geist Pixel Square`.
+- Metadata: `Geist Mono`, monospace.
+- Body: `Geist`, system sans-serif, with tabular numerals for counts and progress.
 
 ## 4. Spacing & Layout
 
@@ -73,7 +73,7 @@ The FF monogram uses two offset, open F forms: an ivory F for the founder and an
 ### Compensation toggle group
 
 - **Structure**: a fieldset of native checkboxes rendered as a shadcn-style multi-select toggle group; each option shows a compact checked indicator.
-- **States**: resting, hover, selected (amber-tinted), and keyboard focus.
+- **States**: resting, hover, selected (primary-tinted), and keyboard focus.
 - **Accessibility**: native checkbox semantics and form values are retained; the visual toggle receives the checkbox focus ring and meets the 40px touch-target minimum.
 
 ### Launch timeline slider
@@ -111,15 +111,15 @@ The FF monogram uses two offset, open F forms: an ivory F for the founder and an
 
 - Micro interactions: 140–200ms cubic-bezier(0.16, 1, 0.3, 1) (ease-out-expo). Exits run faster than entrances.
 - Sheet, toast, and dropdown menu: 160–220ms of the same curve.
-- Signature state animation: the runway lights up — the amber fill scales in from the left (600ms) and the threshold marker switches on after it (240ms, delayed). It conveys progress, not decoration.
+- Signature state animation: the launch path lights up — the yellow/blue fill scales in from the left (600ms) and the threshold marker switches on after it (240ms, delayed). It conveys progress, not decoration.
 - Entrances are fast and stateful: content rises 0.5rem over 300–360ms with at most 150ms of stagger; no slow page-load choreography.
 - Cross-page navigation uses MPA view transitions (`@view-transition`) with a 120–160ms crossfade.
-- Navigation current/hover state is an amber underline that scales in from the left.
+- Navigation current/hover state is a primary-color underline that scales in from the left.
 - All motion uses transform and opacity; `prefers-reduced-motion` eliminates non-essential movement.
 
 ## 7. Depth & Surface
 
-**Strategy: mixed.** Tonal surface steps establish hierarchy. A restrained tinted shadow is reserved for transient layers like sheets and toasts; persistent cards use a whisper border and no drop shadow.
+**Strategy: mixed.** Tonal surface steps establish hierarchy. A restrained yellow or blue glow is reserved for active and transient layers; persistent cards use crisp borders and irregular signal rails rather than soft glass effects.
 
 ## 8. Accessibility Constraints & Accepted Debt
 

@@ -1,5 +1,5 @@
 import type { MiddlewareHandler } from 'hono';
-import { clerkMiddleware, getAuth } from '@hono/clerk-auth';
+import { clerkMiddleware, getAuth } from '@clerk/hono';
 import { query, queryOne, type Member } from './db';
 
 export type Env = {

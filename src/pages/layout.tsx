@@ -102,7 +102,7 @@ const UI_SCRIPT = `
   const applyTheme = (theme) => {
     const isLight = theme === 'light';
     document.documentElement.dataset.theme = isLight ? 'light' : 'dark';
-    if (themeColor) themeColor.content = isLight ? '#f5f1e7' : '#10161f';
+    if (themeColor) themeColor.content = isLight ? '#faf8f0' : '#050510';
     themeToggles.forEach((toggle) => {
       toggle.setAttribute('aria-pressed', String(isLight));
       toggle.setAttribute('aria-label', isLight ? 'Use dark theme' : 'Use light theme');
@@ -589,7 +589,7 @@ export function Layout(props: { title?: string; member: Member | null; publishab
       <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="theme-color" content="#10161f" />
+        <meta name="theme-color" content="#050510" />
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }}></script>
         <meta name="description" content={SITE_DESCRIPTION} />
         <link rel="canonical" href={SITE_URL} />
@@ -608,12 +608,7 @@ export function Layout(props: { title?: string; member: Member | null; publishab
         <title>{title ? `${title} - Formidable Products` : 'Formidable Products'}</title>
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <link rel="shortcut icon" href="/favicon.svg" type="image/svg+xml" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;600&family=Instrument+Serif:ital@0;1&display=swap"
-        />
+        <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin="" />
         <link rel="stylesheet" href="/styles.css" />
         <link rel="stylesheet" href="/components.css" />
         <link rel="stylesheet" href="/pages.css" />
