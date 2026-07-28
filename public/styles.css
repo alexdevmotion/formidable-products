@@ -1,4 +1,12 @@
 @font-face {
+  font-family: 'Geist';
+  src: url('https://cdn.jsdelivr.net/npm/geist@1.3.1/dist/fonts/geist-sans/Geist-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
   font-family: 'Geist Mono';
   src: url('/fonts/GeistMono-Regular.woff2') format('woff2');
   font-weight: 400;
@@ -38,7 +46,7 @@
   --surface-sunken: #0a0a1a;
   --foreground: #f0f0f5;
   --muted-foreground: #9090a0;
-  --subtle-foreground: #606070;
+  --subtle-foreground: #767686;
   --border: #252535;
   --border-faint: rgb(240 240 245 / 0.07);
   --border-subtle: rgb(240 240 245 / 0.1);

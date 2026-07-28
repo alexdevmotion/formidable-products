@@ -609,10 +609,6 @@ export function Layout(props: { title?: string; member: Member | null; publishab
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <link rel="shortcut icon" href="/favicon.svg" type="image/svg+xml" />
         <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin="" />
-        <link
-          rel="stylesheet"
-          href="https://cdn.jsdelivr.net/npm/geist@1.3.1/dist/fonts/geist-sans/style.css"
-        />
         <link rel="stylesheet" href="/styles.css" />
         <link rel="stylesheet" href="/components.css" />
         <link rel="stylesheet" href="/pages.css" />
