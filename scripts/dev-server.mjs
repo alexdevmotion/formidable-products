@@ -85,6 +85,7 @@ const server = createServer(async (request, response) => {
   try {
     if (await servePublicFile(request, response)) return;
     const handler = await loadHandler();
+    request.localProtocol = 'http';
     await handler(request, response);
   } catch (error) {
     console.error(error);

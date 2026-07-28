@@ -11,8 +11,8 @@
     "test": "node --test"
   },
   "dependencies": {
-    "@clerk/backend": "^2.0.0",
-    "@hono/clerk-auth": "^3.0.0",
+    "@clerk/backend": "^3.13.2",
+    "@clerk/hono": "0.1.57",
     "@hono/node-server": "^1.19.14",
     "@neondatabase/serverless": "^1.0.0",
     "hono": "^4.6.0"

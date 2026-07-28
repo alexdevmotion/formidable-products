@@ -13,5 +13,6 @@ test('local development starts without recursively invoking Vercel', async () =>
   assert.doesNotMatch(scripts.dev, /vercel dev/);
   assert.match(developmentServer, /await buildContext\.watch\(\)/);
   assert.match(developmentServer, /const publicRoot = resolve\('public'\)/);
+  assert.match(developmentServer, /request\.localProtocol = 'http'/);
   assert.match(developmentServer, /await handler\(request, response\)/);
 });
