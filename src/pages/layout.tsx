@@ -636,9 +636,21 @@ export function Layout(props: { title?: string; member: Member | null; publishab
           Skip to content
         </a>
         <header class="topbar">
-          <a class="wordmark" href="/">
-            <img alt="" aria-hidden="true" class="brand-mark" height="28" src="/logo.svg" width="28" />
-            <span>Formidable</span><span>Products</span>
+          <a aria-label="Formidable Products" class="wordmark" href="/">
+            <span aria-hidden="true" class="brand-logo">
+              <img class="brand-mark brand-mark-light" height="40" src="/formidable-builders-logo-light.svg" width="55" />
+              <img class="brand-mark brand-mark-dark" height="40" src="/formidable-builders-logo-dark.svg" width="55" />
+            </span>
+            <span aria-hidden="true" class="brand-copy">
+              <span class="brand-name">Formidable</span>
+              <span class="brand-label">
+                <svg class="brand-terminal" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path d="m4 17 6-6-6-6" />
+                  <path d="M12 19h8" />
+                </svg>
+                Products
+              </span>
+            </span>
           </a>
           <NavLinks member={member} />
           <button aria-controls="mobile-navigation" aria-label="Open menu" class="menu-trigger" data-dialog-open="mobile-navigation" type="button">
