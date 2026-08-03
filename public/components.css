@@ -31,9 +31,18 @@
   content: '';
   opacity: 0.8;
 }
-.wordmark { display: inline-flex; align-items: center; flex: none; min-height: 2.5rem; font-family: var(--display); font-size: 1.1rem; font-weight: 400; letter-spacing: 0.025em; }
-.brand-mark { flex: none; margin-right: var(--space-2); }
-.wordmark span + span { margin-left: 0.28ch; color: var(--primary-text); }
+.wordmark { display: inline-flex; align-items: center; flex: none; min-height: 2.5rem; gap: var(--space-3); color: #efbc00; font-family: var(--mono); }
+.brand-logo { display: inline-flex; align-items: center; flex: none; height: 2.5rem; }
+.brand-mark { width: auto; height: 2.5rem; }
+.brand-mark-light { display: none; }
+.brand-copy { display: flex; height: 2.5rem; flex-direction: column; justify-content: center; gap: 0.2rem; }
+.brand-name, .brand-label { font-size: 0.875rem; font-weight: 500; line-height: 1.25; letter-spacing: 0.025em; }
+.brand-label { display: inline-flex; align-items: center; gap: 0.25rem; letter-spacing: 0.08em; }
+.brand-terminal { width: 0.75rem; height: 0.75rem; flex: none; color: #e9030b; }
+:root[data-theme='light'] .wordmark { color: #002f8e; }
+:root[data-theme='light'] .brand-mark-light { display: block; }
+:root[data-theme='light'] .brand-mark-dark { display: none; }
+:root[data-theme='light'] .brand-terminal { color: #75c1de; }
 .nav { display: none; align-items: center; gap: var(--space-1); }
 .nav-auth-links { display: contents; }
 .nav a { position: relative; display: inline-flex; align-items: center; min-height: 2.5rem; padding: var(--space-2) var(--space-3); color: var(--muted-foreground); font-family: var(--mono); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; transition: color 140ms cubic-bezier(0.16, 1, 0.3, 1); }

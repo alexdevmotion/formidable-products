@@ -24,17 +24,26 @@ test('Given a saved profile, when the profile form renders, then no inline saved
   assert.doesNotMatch(people, /Profile saved\./);
 });
 
-test('Given the app shell, when it renders, then the FF mark is available as its favicon and wordmark', async () => {
-  const [layout, favicon, logo] = await Promise.all([
+test('Given the app shell, when it renders, then the Formidable Builders identity is used for its favicon and theme-aware wordmark', async () => {
+  const [layout, components, favicon, lightLogo, darkLogo] = await Promise.all([
     readFile(new URL('../src/pages/layout.tsx', import.meta.url), 'utf8'),
+    readFile(new URL('../public/components.css', import.meta.url), 'utf8'),
     readFile(new URL('../public/favicon.svg', import.meta.url), 'utf8'),
-    readFile(new URL('../public/logo.svg', import.meta.url), 'utf8'),
+    readFile(new URL('../public/formidable-builders-logo-light.svg', import.meta.url), 'utf8'),
+    readFile(new URL('../public/formidable-builders-logo-dark.svg', import.meta.url), 'utf8'),
   ]);
 
   assert.match(layout, /href="\/favicon\.svg"/);
-  assert.match(layout, /src="\/logo\.svg"/);
-  assert.match(favicon, /viewBox="0 0 64 64"/);
-  assert.match(logo, /viewBox="0 0 64 64"/);
+  assert.match(layout, /aria-label="Formidable Products"/);
+  assert.match(layout, /src="\/formidable-builders-logo-light\.svg"/);
+  assert.match(layout, /src="\/formidable-builders-logo-dark\.svg"/);
+  assert.match(layout, /<span class="brand-name">Formidable<\/span>/);
+  assert.match(layout, /<span class="brand-label">[\s\S]*Products/);
+  assert.match(components, /:root\[data-theme='light'\] \.brand-mark-light \{ display: block; \}/);
+  assert.match(components, /:root\[data-theme='light'\] \.brand-mark-dark \{ display: none; \}/);
+  assert.match(favicon, /viewBox="0 0 180 180"/);
+  assert.match(lightLogo, /viewBox="0 0 180 130"/);
+  assert.match(darkLogo, /viewBox="0 0 180 130"/);
 });
 
 test('Given the app shell, when a link preview is generated, then it uses the branded social image and value proposition', async () => {
